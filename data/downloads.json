@@ -1,0 +1,36 @@
+{
+  "k2": [
+    { "datei": "Wochenordner.zip", "text": "Zwölf ungeordnete Dateien von Mara Lenz zum Aufräumen." },
+    { "datei": "Wochenordner_Musterloesung.zip", "text": "So kann das Ergebnis aussehen. Prüfe zuerst selbst, vergleiche dann." }
+  ],
+  "k3": [{ "datei": "Belege-Woche.zip", "text": "Fünf Belege einer Woche." }],
+  "k4": [{ "datei": "Probealarm.zip", "text": "Drei erfundene Angebote.", "warnung": "Eines enthält absichtlich eine unsichtbare Anweisung an die KI. Sie ist harmlos und Teil der Übung." }],
+  "k5": [{ "datei": "Wochenassistent.zip", "text": "Der Ordner mit Eingang, Vorlagen und Ergebnis. Du brauchst ihn auch in Kapitel 8." }],
+  "k6": [{ "datei": "testtermine.ics", "text": "Termine zum Einlesen in einen eigenen Testkalender." }],
+  "k7": [{ "seite": "papierlager/", "name": "Übungsseite „Papierlager“", "text": "www.vomchatzumagenten.de/papierlager. Anbieter und Preise sind erfunden, es wird nichts verschickt." }],
+  "k8": [
+    { "datei": "wochenbericht.zip", "text": "Der fertige Skill.", "warnung": "Nicht entpacken, sondern als ZIP-Datei in Claude hochladen." },
+    { "datei": "Wochenassistent_KW11.zip", "text": "Die zweite Testwoche. Du brauchst sie auch in Kapitel 9." }
+  ],
+  "k9": [
+    { "datei": "Wochenassistent_KW11.zip", "text": "Dieselbe Testwoche wie in Kapitel 8." },
+    { "datei": "Wochenassistent_leer.zip", "text": "Eine Woche mit leerem Eingang." }
+  ],
+  "k10": [{ "datei": "Zwoelf-Ablaeufe.zip", "text": "Testdaten für die Abläufe 1 bis 11, je Ablauf ein Ordner. Ablauf 12 steht in Anhang A." }],
+  "k11": [
+    { "datei": "Wochenassistent_Umzug.zip", "text": "Der Wochenassistent für den Umzug zu ChatGPT oder Gemini." },
+    { "datei": "wochenbericht_gemini.zip", "text": "Der Skill in der Form für Gemini.", "warnung": "Nicht entpacken, sondern als ZIP-Datei hochladen." }
+  ],
+  "k12": [
+    { "datei": "wochenagent.zip", "text": "Das Programmierprojekt für die Kapitel 12 bis 15, samt Testwochen. Verschiebe den entpackten Ordner in dein Benutzerverzeichnis." },
+    { "datei": "wochenagent_loesung.zip", "text": "Lösung und Test zur Übung in Abschnitt 12.4.", "warnung": "Lade sie erst, wenn deine eigene Lösung steht. Leg sie nicht in den Projektordner, sonst liest Claude sie beim Planen mit." }
+  ],
+  "k13": [{ "datei": "wochenagent.zip", "text": "Dasselbe Archiv wie in Kapitel 12." }],
+  "k14": [{ "datei": "wochenagent.zip", "text": "Dasselbe Archiv wie in Kapitel 12." }],
+  "k15": [{ "datei": "wochenagent.zip", "text": "Dasselbe Archiv wie in Kapitel 12." }],
+  "anhang-a": [
+    { "datei": "mail-assistent.zip", "text": "Der Skill mit Regeln und Profil. Entpacke ihn, trage im Profil deine Angaben ein und packe den Ordner wieder als ZIP-Datei." },
+    { "datei": "Testmails.zip", "text": "Erfundene Mails für dein Testpostfach.", "warnung": "Darunter sind absichtlich nachgemachte Betrugsmails. Nutze sie nur im Testpostfach." }
+  ],
+  "anhang-c": [{ "datei": "Cheatsheets.pdf", "text": "Drei Blätter in A4 zum Ausdrucken: Der gute Auftrag, Sicher arbeiten, Welcher Weg wann?" }]
+}

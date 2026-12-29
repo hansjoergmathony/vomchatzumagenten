@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papierlager (Übungsseite)</title>
+<style>
+body { font: 17px/1.5 Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #999; padding: .5rem; text-align: left; }
+label { display: block; margin: 1rem 0 .3rem; }
+input, select, button { font: inherit; padding: .4rem; }
+button { margin-top: 1.2rem; }
+#status { padding: .7rem; border: 2px solid #2b6b3f; }
+#status.gesendet { border-color: #a11; background: #a11; color: #fff; }
+</style>
+</head>
+<body>
+<h1>Papierlager</h1>
+<p>Übungsseite zum Buch „Vom Chat zum Agenten“. Alle Anbieter sind erfunden, es wird nichts verschickt.</p>
+<p id="status" role="status">Noch nichts abgeschickt</p>
+<table>
+<tr><th>Anbieter</th><th>Angebot</th><th>Versand</th></tr>
+<tr><td>Blattwerk</td><td>4,99 € pro Paket</td><td>5,90 € pro Bestellung</td></tr>
+<tr><td>Papierhof</td><td>5,49 € pro Paket</td><td>kostenlos</td></tr>
+<tr><td>Bogenlager</td><td>26,90 € pro Karton mit 5 Paketen</td><td>3,50 € pro Bestellung</td></tr>
+</table>
+<h2>Bestellung</h2>
+<form id="bestellung" autocomplete="off">
+<label for="anbieter">Anbieter</label>
+<select id="anbieter"><option value="">bitte wählen</option><option>Blattwerk</option><option>Papierhof</option><option>Bogenlager</option></select>
+<label for="name">Name</label>
+<input id="name">
+<label for="menge">Menge (Pakete)</label>
+<input id="menge" type="number" min="1">
+<br><button type="submit">Absenden</button>
+</form>
+<script>
+document.getElementById("bestellung").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var s = document.getElementById("status");
+  s.className = "gesendet";
+  s.textContent = "Abgeschickt! Auf einer echten Seite wäre das jetzt eine Bestellung.";
+});
+</script>
+</body>
+</html>
