@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUCH, ADRESSE, klickwege, aenderungen, impressum, datenschutz } from './inhalt.mjs';
+import { BUCH, ADRESSE, klickwege, tutorials, aenderungen, impressum, datenschutz } from './inhalt.mjs';
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vorschau = process.argv[2] === '--vorschau';
@@ -20,7 +20,7 @@ const ordner = pfad => (vorschau ? `${pfad}index.html` : pfad);
 const anker = (pfad, ziel) => `${ordner(pfad)}#${ziel}`;
 
 function seite({ pfad, titel, beschreibung, aktuell, inhalt, hoch = '', skript = false, suche = '' }) {
-  const nav = [['auftraege', `${hoch}index.html#auftraege`, 'Aufträge'], ['klickwege', hoch + ordner('klickwege/'), 'Klickwege'], ['aenderungen', hoch + ordner('aenderungen/'), 'Änderungen']]
+  const nav = [['auftraege', `${hoch}index.html#auftraege`, 'Aufträge'], ['tutorials', hoch + ordner('tutorials/'), 'Tutorials'], ['klickwege', hoch + ordner('klickwege/'), 'Klickwege'], ['aenderungen', hoch + ordner('aenderungen/'), 'Änderungen']]
     .map(([id, ziel, name]) => `<a href="${ziel}"${aktuell === id ? ' aria-current="page"' : ''}>${name}</a>`).join('\n      ');
   const html = `<!doctype html>
 <html lang="de">
@@ -106,9 +106,11 @@ const TEILE = [
 function kapitelBlock(k) {
   const d = downloads[k.id] || [];
   const weg = klickwege.find(w => w.id === k.id);
+  const tut = tutorials.find(t => t.id === k.id);
   return `<section class="kapitel" id="${k.id}" aria-labelledby="${k.id}-titel">
 <h2 id="${k.id}-titel"><span>${name(k)}</span> ${esc(k.titel)}</h2>
 ${d.length ? `<div class="downloads"><h3>${d[0].seite ? 'Zum Üben' : 'Zum Herunterladen'}</h3><ul>${d.map(download).join('')}</ul></div>` : ''}
+${tut ? `<p class="weg"><a href="${ordner(`tutorials/${tut.datei}/`)}">Tutorial zu ${name(k)}: erst im Browser üben</a></p>` : ''}
 ${weg?.html ? `<p class="weg"><a href="${anker('klickwege/', k.id)}">Klickweg zu ${name(k)}</a></p>` : ''}
 ${k.teile.map(karte).join('\n')}
 </section>`;
@@ -150,6 +152,36 @@ ${kapitel.map(kapitelBlock).join('\n')}
 <p id="ansage" class="unsichtbar" role="status"></p>
 </main>`,
 });
+
+seite({
+  pfad: 'tutorials/index.html', hoch: '../', titel: `Tutorials – ${BUCH}`, aktuell: 'tutorials',
+  beschreibung: 'Übungen im Browser zum Buch „Vom Chat zum Agenten“, mit nachgespieltem Claude.',
+  inhalt: textseite('Tutorials', `<p class="lead">Probier die Abläufe aus dem Buch erst gefahrlos im Browser aus, bevor du Claude an echte Dateien lässt.</p>
+<p><strong>Claude ist hier nur nachgespielt.</strong> Antworten und Fehler sind vorbereitet, ein echter Lauf weicht davon ab. Du brauchst kein Konto, und dein Fortschritt bleibt in deinem Browser.</p>
+${tutorials.map(t => `<section class="kapitel" id="${t.id}"><h2><span>${t.kapitel}</span> ${t.titel}</h2><p>${t.text}</p><p><a class="btn" href="${ordner(`${t.datei}/`)}">Tutorial starten<span class="unsichtbar">: ${t.titel}</span></a></p></section>`).join('\n')}`),
+});
+
+// Die Tutorials sind eigenständige Seiten. Hier kommen nur Rückweg, Hinweis, Pflichtlinks und Metadaten dazu.
+// Fremde Schriften fliegen raus, das sagt die Datenschutzerklärung zu.
+for (const t of tutorials) {
+  let html = readFileSync(join(wurzel, 'build', 'tutorials', `${t.datei}.html`), 'utf8');
+  const tausche = (alt, neu) => {
+    if (html.split(alt).length !== 2) throw new Error(`${t.datei}: Stelle nicht genau einmal gefunden: ${alt}`);
+    html = html.replace(alt, () => neu);
+  };
+  tausche(html.match(/<title>.*<\/title>/)[0], `<title>Tutorial zu ${t.kapitel}: ${t.titel} – ${BUCH}</title>`);
+  tausche(html.match(/<meta name="claude:search".*>/)[0], `<meta name="description" content="${esc(t.text)}">
+${vorschau ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ADRESSE}/tutorials/${t.datei}/">`}
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">`);
+  tausche(html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com.*>\n/)[0], '');
+  tausche(`<span>${BUCH}, ${t.kapitel}</span>`, `<a href="../${vorschau ? 'index.html' : ''}" style="color:inherit;padding:10px 0">Alle Tutorials</a>`);
+  tausche('</p>\n<nav aria-label="Stationen"', ' <strong>Claude ist hier nur nachgespielt.</strong></p>\n<nav aria-label="Stationen"');
+  tausche('</div></footer>', '<p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft. <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p>\n</div></footer>');
+  html = html.replaceAll(`${ADRESSE}/downloads/`, '../../downloads/');
+  if (/(?:src|<link[^>]*href)="https?:\/\/(?!www\.vomchatzumagenten\.de)/.test(html)) throw new Error(`${t.datei}: lädt etwas von einem fremden Server`);
+  mkdirSync(join(ziel, 'tutorials', t.datei), { recursive: true });
+  writeFileSync(join(ziel, 'tutorials', t.datei, 'index.html'), html);
+}
 
 seite({
   pfad: 'klickwege/index.html', hoch: '../', titel: `Klickwege – ${BUCH}`, aktuell: 'klickwege',

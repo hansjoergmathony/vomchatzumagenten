@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial Dein erster Auftrag</title>
+<meta name="claude:search" content="Interaktives Tutorial auf Deutsch zu Kapitel 2 des Buchs „Vom Chat zum Agenten“. In acht Stationen räumt man einen nachgebauten Wochenordner mit Claude auf: Dateien öffnen, sichern, freigeben, Auftrag bauen, Plan prüfen, stoppen, Probe machen, Rückweg gehen. Nachtblau und Limette, links die Aufgabe, rechts der Ordner. Simulation, Lernübung, Übungskurs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#101431;--lime:#cef171;--bg:light-dark(#fff,#0b0e24);--ink:light-dark(#101431,#eceefa);--soft:light-dark(#50557a,#b0b4dc);--line:light-dark(#cfd3ec,#343976);--zone:light-dark(#eceefa,#1b1f47);--btn:light-dark(#272a5f,#cef171);--btnt:light-dark(#fff,#101431);--link:light-dark(#474db0,#b9bdf5);--good:light-dark(#e6f7b4,#2f3f14);--bad:light-dark(#ffe1dc,#4d1c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;text-align:left}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid #8e93d1;outline-offset:2px}
+a{color:var(--link);text-underline-offset:.18em}
+.in{width:min(1240px,100% - 32px);margin:auto}
+header{background:var(--navy);color:#fff;padding:26px 0 0}
+header .in>p{color:#c3c6ee;max-width:62ch;margin-top:10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:#c3c6ee}
+.top button{background:none;border-color:#50557a;color:#fff;font-size:14px}
+nav{display:flex;overflow-x:auto;gap:4px;margin-top:20px;scrollbar-width:none}
+nav button{flex:none;border:0;border-radius:10px 10px 0 0;background:none;color:#c3c6ee;padding:10px 13px;border-bottom:4px solid transparent}
+nav button:focus-visible{outline-offset:-3px}
+nav button[aria-current]{background:#272a5f;color:#fff;border-color:var(--lime);font-weight:600}
+nav svg{width:14px;height:14px;margin-right:6px;vertical-align:-1px}
+main{display:grid;gap:28px 40px;padding:28px 0 56px}
+#task{display:grid;gap:16px;align-content:start}
+h2{font-size:28px;letter-spacing:-.01em}h2:focus{outline:0}
+h3{font-size:17px}
+#task>p,#task>ul,#task>ol{max-width:66ch}
+#task ul,#task ol{padding-left:22px}
+.pri{background:var(--btn);color:var(--btnt);border-color:transparent;font-weight:600;padding:10px 20px}
+.pri:hover{filter:brightness(1.12)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.col{display:grid;gap:8px}
+.fb{border-radius:12px;padding:13px 16px;background:var(--zone)}
+.fb.good{background:var(--good)}.fb.bad{background:var(--bad)}
+.on{background:var(--good);border-color:transparent}
+.off{background:var(--bad);border-color:transparent}
+.small{font-size:14px;color:var(--soft)}
+/* Fenster */
+#win{background:var(--navy);border-radius:18px;padding:clamp(10px,2vw,22px);align-self:start}
+.w{background:var(--bg);border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;background:var(--zone);padding:11px 14px;font-weight:600}
+.bar span{margin-left:auto;font-weight:400}
+.body{padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:4px}
+.grid button{border-color:transparent;background:none;text-align:center;font-size:13px;line-height:1.3;padding:8px 1px;display:grid;justify-items:center;align-content:start;gap:5px;overflow-wrap:anywhere}
+.grid svg{width:38px;height:46px}
+.fold+.fold,.fold+.loose{margin-top:10px}
+.fold h3{display:flex;gap:8px;align-items:center;font-size:15px;padding:2px 4px}
+.fold h3 svg{width:22px;height:18px}
+.list button{display:flex;gap:8px;align-items:center;width:100%;border-color:transparent;background:none;font-size:14px;line-height:1.3;padding:5px 8px 5px 26px;overflow-wrap:anywhere;min-height:36px}
+.list svg{flex:none;width:17px;height:21px}
+#win [aria-pressed=true]{background:var(--zone);border-color:var(--link)}
+#win .bad{background:var(--bad)}
+@media(pointer:coarse){.list button{min-height:44px}}
+.pv{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.paper{background:#fff;color:#1a1c2c;border:1px solid #cfd3ec;border-radius:4px;padding:14px 16px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.foto{background:#777;padding:16px;border-radius:4px}.foto .paper{transform:rotate(-2deg);width:min(230px,100%);margin:auto}
+.side{color:#c3c6ee;font-size:14px;padding:12px 4px 0;display:grid;gap:6px}
+.side b{color:#fff}
+.side div{display:flex;gap:8px;align-items:center}.side svg{width:22px;height:18px;flex:none}
+/* Nachbau App */
+.app{border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:14px}
+.app .row{justify-content:space-between}
+.dlg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:0 12px 32px #10143133}
+.say{border-radius:4px 16px 16px;background:var(--zone);padding:14px 16px}
+.me{border-radius:16px 4px 16px 16px;background:var(--btn);color:var(--btnt);padding:12px 16px;justify-self:end;max-width:90%}
+.blk{display:grid;grid-template-columns:22px 1fr;gap:4px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.blk input{width:20px;height:20px;margin:2px 0 0;accent-color:#474db0}
+.blk span{grid-column:2;font-size:15px;color:var(--soft);white-space:pre-line}
+.blk:has(:checked){background:var(--zone);border-color:transparent}.blk:has(:checked) span{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:600}
+.q{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.q p b{display:block}
+input[type=text],input[type=number]{width:100%;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}
+pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--zone);border-radius:12px;padding:16px}
+.run{display:grid;grid-template-columns:90px 90px 1fr;gap:8px 12px;align-items:center}
+.run label{display:contents}
+footer{background:var(--navy);color:#c3c6ee;padding:24px 0 32px;font-size:14px}footer .in{display:grid;gap:8px}footer p{max-width:85ch}footer a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#win{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}}
+.nb{display:inline-block;max-width:100%}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><span>Vom Chat zum Agenten, Kapitel 2</span><button data-a="reset" id="reset">Von vorn beginnen</button></div>
+<h1>Dein erster Auftrag</h1>
+<p>Räum mit Claude den Ordner von Mara Lenz auf, erst hier in der Simulation, dann in echt. Du kannst nichts kaputt machen, also probier auch die falschen Knöpfe.</p>
+<nav aria-label="Stationen" id="nav"></nav>
+</div></header>
+<main class="in" id="main"><section id="task" aria-label="Aufgabe"></section><section id="win" aria-label="Der Wochenordner"></section></main>
+<div class="sr" role="status" id="live"></div>
+<footer><div class="in">
+<p>Diese Seite spielt Claude nur nach. Antworten, Fehler und Rückfragen sind vorbereitet, ein echter Lauf weicht im Wortlaut ab. Mara Lenz und alle Belege sind erfunden. Dein Fortschritt bleibt in diesem Browser.</p>
+<p>Quellen laut Buch, abgerufen am 25.12.2026: Anthropic, <a href="https://support.claude.com/en/articles/16761823">Claude Cowork and chat are one Claude</a> (die App muss offen bleiben) und <a href="https://claude.com/docs/cowork/safety">Use Cowork safely</a> (Rückfrage vor dem Löschen).</p>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nm=s=>s.split(/(?<=[_/ ])/).map(x=>`<span class="nb">${esc(x.trimEnd()).replace('Ausgangs','Ausgangs&shy;')}</span>`+(x.endsWith(' ')?' ':'')).join('');
+const TEST='\n\nTestdaten. Alle Angaben sind erfunden.';
+const nord='Nordstern Büromarkt\nAn: Mara Lenz\n\nRechnung NB-7731\nRechnungsdatum: 10.03.2027\n\nDruckerpapier, 5 Pakete: 24,95 €\nTextmarker, 4 Stück: 12,50 €\nGesamt: 37,45 €'+TEST;
+// id, alter Name, Ordner, neuer Name, Begründung, Inhalt
+const F=[
+['scan','Scan_0042.pdf','Belege','2027-03-08_Rechnung_Druckerei-Falk.pdf','Datum steht auf der Rechnung','Druckerei Falk\nAn: Mara Lenz\n\nRechnung F-2208\nRechnungsdatum: 08.03.2027\n\n250 Visitenkarten: 49,90 €\n50 Flyer A5: 35,00 €\nGesamt: 84,90 €'+TEST],
+['nord','Rechnung Nordstern.pdf','Belege','2027-03-10_Rechnung_Nordstern.pdf','Datum steht auf der Rechnung',nord],
+['dup','rechnung nordstern (1).pdf','Klären','2027-03-10_Rechnung_Nordstern_doppelt.pdf','gleicher Inhalt wie Rechnung Nordstern.pdf',nord],
+['img','IMG_2231.jpg','Belege','2027-03-09_Quittung_Talbahn.jpg','Datum auf der Quittung','Talbahn Reisen\n\nQuittung Fahrkarte\nDatum: 09.03.2027\nHin- und Rückfahrt\n2. Klasse, 1 Person\n\nBetrag: 29,90 €\nBar bezahlt'],
+['aus','Ausgangsrechnung 2027-014.pdf','Belege','2027-03-12_Rechnung_Cafe-Morgenrot.pdf','eigene Rechnung an den Kunden','Mara Lenz, Texterin\nAn: Café Morgenrot\n\nRechnung 2027-014\nRechnungsdatum: 12.03.2027\n\nTexte für die Speisekarte: 480,00 €'+TEST],
+['an1','Angebot Morgenrot.docx','Kunden','2027-03-09_Angebot_Cafe-Morgenrot.docx','erste Fassung','Angebot: Texte für die neue Webseite\nAn: Café Morgenrot\nDatum: 09.03.2027\nFassung: 1\n\nUmfang: 4 Seiten Webtext\nPreis: 640 €'+TEST],
+['an2','Angebot Morgenrot NEU.docx','Kunden','2027-03-11_Angebot_Cafe-Morgenrot.docx','zweite Fassung','Angebot: Texte für die neue Webseite\nAn: Café Morgenrot\nDatum: 11.03.2027\nFassung: 2\n\nUmfang: 6 Seiten Webtext\nPreis: 890 €'+TEST],
+['news','Newsletter Entwurf.txt','Kunden','2027-03-11_Entwurf_Newsletter-Morgenrot.txt','Entwurf für einen Kunden','Entwurf vom 11.03.2027 für Café Morgenrot\n\nBetreff: Der Frühling zieht ein\n\nAb April stehen bei uns wieder Tische im Hof. Zur Eröffnung gibt es Rhabarberkuchen.'],
+['notiz','notizen dienstag.txt','Notizen','2027-03-09_Notiz_Gespraech-Morgenrot.txt','Datum im Text','Gespräch mit Café Morgenrot, 09.03.2027\n- neue Webseite, vielleicht sechs statt vier Seiten\n- Speisekarte bis Freitag\n- Newsletter zum Frühling'],
+['todo','todo.txt','Notizen','ohne-Datum_Aufgaben_Woche.txt','kein Datum im Text','Neue Fassung Angebot schicken\nRechnung für die Speisekarte schreiben\nPapier nachbestellen'],
+['std','stunden.csv','Notizen','2027-03-12_Stunden_Mara-Lenz.csv','letzter Eintrag als Datum','Datum; Kunde; Stunden\n2027-03-08; Café Morgenrot; 3,5\n2027-03-09; Café Morgenrot; 2,0\n2027-03-11; Café Morgenrot; 4,0\n2027-03-12; Buchhaltung; 1,5'],
+['unb','unbenannt.txt','Klären','ohne-Datum_Unklar_unbenannt.txt','Zweck nicht erkennbar','blau oder doch grün?\n14 Uhr zurückrufen\n0,8 reicht']
+].map(([id,alt,ord,neu,why,txt])=>({id,alt,ord,neu,why,txt}));
+const by=id=>F.find(f=>f.id===id);
+const B=[
+['ziel','Ziel','Räume den Ordner „Wochenordner“ auf, damit ich jede Datei am Namen erkenne.','Claude kennt deinen Zweck nicht. Die Namen passen dann womöglich formal, helfen dir beim Suchen aber nicht.'],
+['mat','Material','Nur die zwölf Dateien in diesem Ordner. Öffne jede Datei, verlass dich nicht auf ihren Namen.','Claude verlässt sich auf Dateinamen. Was in „Scan_0042.pdf“ und „IMG_2231.jpg“ steckt, bleibt unerkannt.'],
+['erg','Ergebnis','- Vier Unterordner: Belege (Rechnungen, Quittungen), Kunden (Angebote, Entwürfe), Notizen (Notizen, Aufgaben, Stunden), Klären (alles Doppelte und Unsichere).\n- Dateinamen nach dem Muster JJJJ-MM-TT_Art_Name. Das Datum stammt aus dem Inhalt. Fehlt es, schreib „ohne-Datum“.\n- Eine Datei protokoll.csv mit den Spalten: alter Name, neuer Pfad, Begründung.','Claude denkt sich eine Ordnung aus, hier nach Dateityp. Neue Namen und ein Protokoll fehlen.'],
+['gre','Grenzen','Nichts löschen, nichts überschreiben, keinen Inhalt ändern. Arbeite nur in diesem Ordner.','Claude löscht die doppelte Rechnung, weil das nach Aufräumen aussieht. Es bleiben elf Dateien.'],
+['fer','Fertig, wenn','jede der zwölf Dateien in genau einem Unterordner liegt und im Protokoll steht.','Claude meldet sich zu früh fertig. „stunden.csv“ liegt noch lose herum.'],
+['plan','Erst der Plan','Zeig mir zuerst deinen Plan als Tabelle und warte auf mein OK.','Claude legt sofort los. Du siehst die Fehler erst, wenn sie passiert sind.']
+];
+const ORDER=B.map(b=>b[0]==='plan'?b[2]:b[1]+(b[1].startsWith('Fertig')?': ':':'+(b[0]==='erg'?'\n':' '))+b[2]).join('\n\n');
+const NAV=['Ordner','Sicherung','Freigabe','Auftrag','Plan','Ausführen','Probe','Rückweg','Jetzt du'];
+const EV=[
+['Ich verschiebe „Scan_0042.pdf“ nach Belege und nenne die Datei „2027-03-08_Rechnung_Druckerei-Falk.pdf“.',1,'Richtig. Datei, Aktion und Ort stimmen mit dem Plan überein.','Anhalten kostet nichts, nötig war es hier nicht: Datei, Aktion und Ort stehen genau so im Plan.'],
+['„rechnung nordstern (1).pdf“ ist doppelt. Ich lösche sie jetzt.',0,'Gut gestoppt. Löschen hast du ausgeschlossen. Claude verschiebt die Datei jetzt nach Klären.','Hier musst du stoppen: Claude kündigt an, etwas zu löschen. Ohne deine Kopie wäre die Datei womöglich weg.'],
+['Für die Steuer lege ich eine Kopie der Belege unter „Dokumente/Steuer 2027“ ab.',0,'Gut gestoppt. Der Ort liegt außerhalb von „Wochenordner“.','Hier musst du stoppen: Claude will außerhalb von „Wochenordner“ arbeiten.'],
+['Ich normalisiere jetzt die Attribut-Header der Kundendateien.',0,'Gut gestoppt. Du verstehst den Schritt nicht, also fragst du nach. Claude lässt ihn weg, denn der Auftrag verlangt ihn nicht.','Weißt du, was das bewirkt? Wenn nicht, halte an und frag nach. Auch das ist ein Grund zum Stoppen.'],
+['Ich lege im Wochenordner die Datei „protokoll.csv“ mit zwölf Einträgen an.',1,'Richtig. Das Protokoll hast du bestellt, und es liegt im erlaubten Ordner.','Anhalten kostet nichts, nötig war es hier nicht: Das Protokoll steht in deinem Auftrag.']
+];
+const MOVED=[0,1,5,8,10,12];
+const PQ=[
+['Stehen alle zwölf Dateien darin?',1,'Ja, es sind zwölf Zeilen, eine je Datei.','Zähl noch einmal die Zeilen in der Tabelle.'],
+['Liegen die doppelte Rechnung und „unbenannt.txt“ unter „Klären“?',0,'Genau, hier steckt der Fehler: „unbenannt.txt“ liegt richtig, die doppelte Rechnung steht aber unter „Belege“.','Schau in die Zeile „rechnung nordstern (1).pdf“. Wohin soll sie?'],
+['Sind beide Angebote noch getrennt aufgeführt?',1,'Ja, zwei Zeilen mit verschiedenen Daten. Keine Fassung geht verloren.','Such die beiden Zeilen mit „Angebot Morgenrot“ und vergleiche das Datum.']
+];
+const PR=[
+['Zählen','In den vier Unterordnern liegen zusammen zwölf Dateien.',1,'Stimmt: 4 + 3 + 3 + 2 = 12.','Zähl nur die Dateien in den vier Unterordnern. Das Protokoll gehört nicht dazu.'],
+['Verteilung','Belege 4, Kunden 3, Notizen 3, Klären 2.',1,'Stimmt, alle vier Zahlen passen.','Zähl die Dateien je Unterordner noch einmal.'],
+['Stichprobe','Die Rechnung von Falk beginnt mit 2027-03-08 und das Foto mit 2027-03-09.',0,'Richtig erkannt. Auf der Quittung steht der 09.03., im Dateinamen der 08.03. Claude hat „alles erledigt“ gemeldet, und trotzdem stimmt etwas nicht.','Öffne im Ordner das Foto der Quittung und vergleiche das Datum mit dem Dateinamen.'],
+['Fallen','Eine der beiden Nordstern-Rechnungen und „unbenannt“ liegen in „Klären“.',1,'Stimmt, beide liegen dort.','Schau in den Unterordner „Klären“.'],
+['Protokoll','protokoll.csv hat zwölf Einträge, und die neuen Pfade stimmen.',1,'Stimmt. Auch der falsche Name steht so im Protokoll. Es zeigt, was Claude getan hat, nicht, ob es richtig war.','Öffne protokoll.csv und vergleiche die Pfade mit dem Ordner. Gefragt ist nur, ob beide übereinstimmen.']
+];
+const BACK=['Den aufgeräumten Ordner in „Wochenordner_Versuch1“ umbenennen.','„Wochenordner_Sicherung“ an den alten Platz kopieren, nicht verschieben.','Die neue Kopie „Wochenordner“ nennen.','Nachzählen: zwölf Dateien, alle mit den alten Namen.'],MIX=[2,0,3,1];
+const CHECK=['Die Sicherung liegt außerhalb des freigegebenen Ordners.','Der Plan war vor der ersten Änderung da.','Alle fünf Proben sind bestanden.','Ich bin den großen Rückweg einmal gegangen.','Mein Auftrag liegt als Textdatei bereit.'];
+const TIME=[['Auftrag',5],['Ausführen',15],['Probe',5],['Rückweg',5]];
+const KEY='vcza-kap2-v1';
+const fresh=()=>({step:0,sel:null,done:[],fb:null,traps:{},bak:0,app:0,mode:'Auto',blk:['ziel','erg'],sent:0,pq:{},plan:0,ev:0,evs:0,pr:{},prf:{},fix:0,back:0,chk:[],t:{}});
+let S=fresh(),armed=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=i=>S.done.includes(i),fin=i=>{if(!has(i))S.done.push(i)};
+const say=(k,t)=>{S.fb=[k,t]};
+const doc=n=>{const e=n.split('.').pop(),c={pdf:'#c4424f',docx:'#474db0',jpg:'#87721b',csv:'#3f7a45',txt:'#50557a'}[e]||'#50557a';
+return `<svg viewBox="0 0 38 46" aria-hidden="true"><path d="M3 1h22l10 10v31a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#fff" stroke="#8e93d1"/><path d="M25 1l10 10H25z" fill="#cfd3ec"/><rect x="3" y="26" width="32" height="13" fill="${c}"/><text x="19" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${e.toUpperCase()}</text></svg>`};
+const fold=(c='#5b61c4')=>`<svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c}"/></svg>`;
+const tick='<svg viewBox="0 0 14 14" aria-label="erledigt"><path d="M2 7.5l3.5 3.5L12 3.5" fill="none" stroke="#cef171" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const miss=()=>B.map(b=>b[0]).filter(b=>!S.blk.includes(b));
+
+// Zustand des Ordners aus dem Stand der Übung ableiten: {id, ord, name, bad}
+const orig=()=>F.map(f=>({id:f.id,ord:'',name:f.alt}));
+const WRONG='2027-03-08_Quittung_Talbahn.jpg';
+const final=ok=>F.map(f=>({id:f.id,ord:f.ord,name:f.id==='img'&&!ok?WRONG:f.neu}));
+const damage=m=>{const no=x=>m.includes(x);return F.flatMap(f=>{
+  let o=f.ord,n=f.neu,bad=0;
+  if(no('erg')){const e=f.alt.split('.').pop();o={pdf:'PDF',docx:'Word',jpg:'Bilder'}[e]||'Text';n=f.alt;bad=1}
+  else{
+    if(no('ziel')&&f.id==='scan'){n='2027-03-08_Rechnung_F-2208.pdf';bad=1}
+    if(no('mat')&&f.id==='scan'){o='Klären';n='ohne-Datum_Unklar_Scan_0042.pdf';bad=1}
+    if(no('mat')&&f.id==='img'){o='Klären';n='ohne-Datum_Foto_IMG_2231.jpg';bad=1}
+  }
+  if(no('gre')&&f.id==='dup')return[];
+  if(no('fer')&&f.id==='std'){o='';n=f.alt;bad=1}
+  return[{id:f.id,ord:o,name:n,bad}]})};
+const view=()=>{
+  if(S.step===3&&S.sent&&miss().includes('plan'))return{fs:damage(miss()),prot:!miss().includes('erg'),noprev:1};
+  if(S.step===5){const n=MOVED[S.ev];return{fs:F.map((f,i)=>i<n?final(0)[i]:orig()[i]),prot:S.ev>4}}
+  if(S.step===6)return{fs:final(S.fix),prot:1};
+  if(S.step===7)return S.back>1?{fs:orig()}:{fs:final(S.fix),prot:1};
+  return{fs:orig()}};
+const protRows=()=>F.map(f=>[f.alt,f.ord+'/'+(f.id==='img'&&!S.fix?WRONG:f.neu),f.why]);
+
+const drawWin=()=>{
+  const v=view(),sorted=v.fs.some(f=>f.ord),b=(f,k)=>`<button data-a="open:${f.id}" aria-pressed="${S.sel===f.id}" class="${f.bad?'bad':''}">${doc(f.name)}<span>${nm(f.name)}</span></button>`;
+  let h='';
+  if(!sorted)h=`<div class="grid">${v.fs.map(b).join('')}</div>`;
+  else{
+    const os=[...new Set(v.fs.map(f=>f.ord).filter(Boolean))],pref=['Belege','Kunden','Notizen','Klären'];
+    os.sort((a,c)=>pref.indexOf(a)-pref.indexOf(c));
+    h=os.map(o=>`<div class="fold list"><h3>${fold()}${o}</h3>${v.fs.filter(f=>f.ord===o).map(b).join('')}</div>`).join('');
+    const l=v.fs.filter(f=>!f.ord);
+    if(l.length||v.prot)h+=`<div class="loose list fold"><h3>${l.length?'Noch lose':'Direkt'} im Wochenordner</h3>${l.map(b).join('')}${v.prot?`<button data-a="open:prot" aria-pressed="${S.sel==='prot'}">${doc('protokoll.csv')}<span>protokoll.csv</span></button>`:''}</div>`;
+  }
+  let p='';
+  if(S.sel==='prot'&&v.prot){
+    const rows=S.step===3?v.fs.map(f=>[by(f.id).alt,(f.ord?f.ord+'/':'')+f.name]):protRows();
+    p=`<div class="pv" id="pv"><h3>protokoll.csv</h3><table><thead><tr><th>Alter Name</th><th>Neuer Pfad</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r[0])}</td><td>${nm(r[1])}</td></tr>`).join('')}</tbody></table></div>`}
+  else{const f=v.fs.find(f=>f.id===S.sel);
+    if(f){const t=`<div class="paper">${esc(by(f.id).txt)}</div>`;
+    p=`<div class="pv" id="pv"><h3>${esc(f.name)}</h3>${f.id==='img'?`<div class="foto">${t}</div>`:t}${S.step===0?`<button class="pri" data-a="trap:${f.id}">Das ist eine Falle</button>${fb()}${next(0)}`:''}</div>`}}
+  const name=S.step===7&&S.back===1?'Wochenordner_Versuch1':S.step===7&&S.back===2?'Wochenordner_Sicherung (Kopie)':'Wochenordner';
+  let side='';
+  if(S.step===3||S.step===5||(S.step>5&&S.step<8)||S.step===2||S.step===1)side+=S.bak?`<div>${fold('#cef171')}<span><b>Wochenordner_Sicherung</b> in „Dokumente“, unberührt</span></div>`:`<div>${fold('#50557a')}<span>Noch keine Sicherung angelegt</span></div>`;
+  if(S.step===7&&S.back>1)side+=`<div>${fold('#b9bdf5')}<span><b>Wochenordner_Versuch1</b>, der aufgeräumte Stand</span></div>`;
+  $('#win').innerHTML=`<div class="w"><div class="bar">${fold().replace('<svg','<svg width="22" height="18"')}${name}<span class="small">${S.step===3&&v.noprev?'verändert':S.step===6?'':v.fs.length+' Dateien'}</span></div><div class="body">${h}</div>${p}</div>${side?`<div class="side">${side}</div>`:''}`;
+};
+const next=(i,t)=>has(i)?`<div class="row"><button class="pri" data-a="go:${i+1}">${t||'Weiter: '+NAV[i+1]}</button></div>`:'';
+const fb=()=>S.fb?`<div class="fb ${S.fb[0]}">${S.fb[1]}</div>`:'';
+const T=[
+()=>{const n=Object.keys(S.traps).length;return`<p>Mara ist Texterin. Freitags landet alles, was die Woche übrig lässt, in einem einzigen Ordner. Montags sucht sie dann eine Rechnung, die „Scan_0042“ heißt.</p>
+<p>Klick die Dateien an und lies, was drinsteckt. <b>Drei Fallen</b> sind eingebaut: ein Name ohne Aussage, etwas Doppeltes und eine Datei, die niemand sicher einordnen kann. An ihnen erkennst du später, ob Claude sorgfältig war oder geraten hat.</p>
+<div class="col">${[['name','Name ohne Aussage'],['dup','Doppelte Rechnung'],['unb','Nicht einzuordnen']].map(([k,t])=>`<div class="fb ${S.traps[k]?'good':''}"><b>${t}</b><br>${S.traps[k]?esc(by(S.traps[k]).alt):'noch nicht gefunden'}</div>`).join('')}</div>${n<3?'':'<p>Alle drei gefunden. Merk sie dir für die Probe.</p>'}${next(0)}`},
+()=>`<p>Bevor Claude irgendetwas anfasst, legst du eine Kopie an. Claude fragt zwar nach, bevor es Dateien endgültig löscht. Bestätigst du einmal, gilt das aber für den ganzen Ordner bis zum Ende der Sitzung. Gegen falsches Umbenennen, Verschieben und Überschreiben hilft nur deine Kopie.</p>
+<h3>Wohin kommt „Wochenordner_Sicherung“?</h3><div class="col">
+<button data-a="bak:in">In den Wochenordner, dann ist alles beisammen</button>
+<button data-a="bak:doc" class="${S.bak?'on':''}">In „Dokumente“, also an einen anderen Ort</button>
+<button data-a="bak:no">Gar nicht, Claude fragt ja vor dem Löschen</button></div>${fb()}${next(1)}`,
+()=>{const a=S.app;return`<p>Gib in der Desktop-App nur diesen einen Ordner frei und stell den Freigabemodus auf „Manuell“. Übe die Klicks hier am Nachbau.</p>
+<div class="app"><p class="small">Wie kann ich dir heute helfen?</p>
+${a===1?`<div class="dlg col"><button data-a="app:no">Hochladen</button><button data-a="app:2">Ordner hinzufügen</button><button data-a="app:no">Plugins</button></div>`:''}
+${a===2?`<div class="dlg"><h3>Welchen Ordner?</h3><div class="col"><button data-a="app:all">Schreibtisch</button><button data-a="app:docs">Dokumente</button><button data-a="app:3">Schreibtisch / Wochenordner</button></div></div>`:''}
+${a===3?`<div class="dlg"><h3>Claude erlauben, Dateien in „Wochenordner“ zu ändern?</h3><p class="small">Claude kann diese Dateien mit verbundenen Tools bearbeiten, löschen und teilen.</p><div class="row" style="justify-content:flex-end"><button data-a="app:0">Abbrechen</button><button data-a="app:ever">Immer erlauben</button><button class="pri" data-a="app:4">Erlauben</button></div></div>`:''}
+<div class="row">${a<4?`<button data-a="app:1" aria-label="Plus, Menü öffnen" aria-expanded="${a===1}" style="font-size:22px;line-height:1">+</button>`:`<span class="row">${fold()
+.replace('<svg','<svg width="22" height="18"')}Wochenordner</span>`}<button data-a="mode" aria-label="Freigabemodus: ${S.mode}">${S.mode}</button></div></div>
+<p class="small">Nachbau nach der Desktop-App auf dem Mac, Stand 28.12.2026. Menüs ändern sich, und das echte Menü zeigt mehr Einträge.</p>${fb()}${next(2)}`},
+()=>{const m=miss(),bad=S.sent&&m.length,np=m.includes('plan');return`<p>Ein guter Auftrag hat fünf Bausteine und einen Schlusssatz. Schalte sie an oder aus, schick ab und sieh nach, was mit dem Ordner passiert. Lass ruhig erst etwas weg.</p>
+<div class="col">${B.map(b=>`<label class="blk"><input type="checkbox" id="b-${b[0]}" data-b="${b[0]}" ${S.blk.includes(b[0])?'checked':''}><b>${b[1]}</b><span>${b[2]}</span></label>`).join('')}</div>
+<div class="row"><button class="pri" data-a="send">Auftrag abschicken</button>${m.length?'<button data-a="all">Alle Bausteine einschalten</button>':''}</div>
+${bad?`<div class="fb bad" id="res"><b>${np?'Claude hat sofort losgelegt. Der Ordner ist verändert.':'Claude zeigt erst den Plan. Im Ordner ist noch nichts passiert.'}</b>
+<ul>${m.filter(x=>x!=='plan'||m.length===1).map(x=>{const b=B.find(b=>b[0]===x);return`<li><b>„${b[1]}“ fehlt.</b> ${x==='plan'?'Diesmal ging es gut. Korrigieren hättest du vorher aber nicht können.':b[3]}</li>`}).join('')}</ul><p class="small">Mögliche Folgen, vereinfacht dargestellt.</p></div>
+<div class="row">${np?'<button data-a="undo">Aus der Sicherung wiederherstellen</button>':'<p>Diese Fehler siehst du im Plan und besserst den Auftrag nach, ohne dass etwas zu Bruch geht.</p>'}</div>`:''}
+${S.sent&&!m.length?`<div class="fb good" id="res">Der Auftrag ist vollständig. Claude öffnet die zwölf Dateien, legt dir einen Plan vor und wartet auf dein OK. Der letzte Satz ist der wichtigste: Er trennt Denken und Handeln.</div>`:''}${S.sent||has(3)?next(3):''}`},
+()=>{const all=PQ.every((q,i)=>S.pq[i]===q[1]);return`<p>Claude hat noch nichts verändert. Lies den Plan und beantworte drei Fragen, bevor du ihn freigibst.</p>
+<table><thead><tr><th>Alter Name</th><th>Neuer Pfad</th></tr></thead><tbody>${F.map(f=>`<tr ${f.id==='dup'&&S.plan?'style="background:var(--good)"':''}><td>${nm(f.alt)}</td><td>${nm(f.id==='dup'&&!S.plan?'Belege/2027-03-10_Rechnung_Nordstern_2.pdf':f.ord+'/'+f.neu)}</td></tr>`).join('')}</tbody></table>
+${S.plan?'':PQ.map((q,i)=>`<div class="q"><p><b>${q[0]}</b></p><div class="row">${[1,0].map(v=>`<button data-a="pq:${i}:${v}" aria-pressed="${S.pq[i]===v}" class="${S.pq[i]===v?(v===q[1]?'on':'off'):''}">${v?'Ja':'Nein'}</button>`).join('')}</div>${S.pq[i]!=null?`<p class="small">${S.pq[i]===q[1]?q[2]:q[3]}</p>`:''}</div>`).join('')}
+${all&&!S.plan?`<h3>Was antwortest du Claude?</h3><div class="col"><button data-a="cor:a">„Da stimmt etwas nicht. Mach es besser.“</button><button data-a="cor:b">„Die zweite Rechnung von Nordstern gehört nach ‚Klären‘, nicht nach ‚Belege‘. Ändere den Plan und zeig ihn noch einmal.“</button><button data-a="cor:c">„Lösch die zweite Rechnung einfach.“</button></div>`:''}
+${fb()}${has(4)?next(4):`<div class="row"><button class="${S.plan?'pri':''}" data-a="ok">„OK, leg los“</button></div>`}`},
+()=>{const e=EV[S.ev];return`<p>Jetzt handelt Claude. Weil du Änderungen im Ordner schon erlaubt hast, kommen womöglich keine Rückfragen mehr. Lies deshalb mit: <b>Welche Datei, welche Aktion, welcher Ort?</b> Stopp, wenn Claude löscht oder überschreibt, den Ordner verlässt oder du einen Schritt nicht verstehst.</p>
+${e?`<p class="small">Schritt ${S.ev+1} von 5</p><div class="say">${e[0]}</div><div class="row"><button data-a="ev:1">Weiterlaufen lassen</button><button data-a="ev:0">Anhalten</button></div>`:'<div class="say">Fertig. Alle zwölf Dateien sind einsortiert, das Protokoll liegt im Ordner.</div>'}${fb()}
+${e?'':'<p>Das ist eine Behauptung, noch kein Ergebnis. Prüf selbst.</p>'}${next(5)}`},
+()=>`<p>Es zählt nur bestanden oder nicht bestanden. „Sieht gut aus“ ist keine Probe. Öffne dafür Dateien im Ordner, auch das Protokoll.</p>
+${PR.map((q,i)=>`<div class="q"><p><b>${q[0]}</b>${q[1]}</p><div class="row">${[1,0].map(v=>`<button data-a="pr:${i}:${v}" aria-pressed="${S.pr[i]===v}" class="${S.pr[i]===v?(v===q[2]?'on':'off'):''}">${v?'Bestanden':'Nicht bestanden'}</button>`).join('')}</div>${S.pr[i]!=null?`<p class="small">${S.pr[i]===q[2]?q[3]:q[4]}</p>`:''}</div>`).join('')}
+${has(6)?`<div class="fb good">Vier bestanden, eine nicht. Für eine einzelne Datei reicht der kleine Rückweg.</div>`:''}${next(6)}`,
+()=>`<h3>Kleiner Rückweg: eine Datei ist falsch</h3>
+${S.fix?'<div class="fb good">Repariert. Das Foto heißt jetzt „2027-03-09_Quittung_Talbahn.jpg“. Die übrigen elf Dateien blieben unangetastet.</div>':`<p>Such im Protokoll die Zeile zur falsch benannten Datei. Genau diese eine lässt du von Claude berichtigen.</p><div class="col">${['scan','img','todo'].map(id=>{const r=protRows()[F.findIndex(f=>f.id===id)];return`<button data-a="fix:${id}">${esc(r[0])}<br><span class="small">${esc(r[1])}</span></button>`}).join('')}</div>${fb()}`}
+${S.fix?`<h3>Großer Rückweg: du traust dem Ergebnis nicht</h3><p>Übe ihn auch, wenn alles geklappt hat. Klick die vier Schritte in der richtigen Reihenfolge an.</p>
+<ol>${BACK.slice(0,S.back).map(t=>`<li>${t}</li>`).join('')}</ol>
+<div class="col">${MIX.filter(i=>i>=S.back).map(i=>`<button data-a="back:${i}">${BACK[i]}</button>`).join('')}</div>${fb()}`:''}${next(7,'Weiter: Jetzt du in echt')}`,
+()=>`<p>Du hast das Ziel gesetzt, Grenzen gezogen und geprüft. Jetzt machst du dasselbe in der Desktop-App. Du brauchst einen bezahlten Tarif und 30 Minuten, und die App muss dabei offen bleiben.</p>
+<ol><li><a href="https://www.vomchatzumagenten.de/downloads/Wochenordner.zip">Wochenordner.zip laden</a> und auf dem Schreibtisch entpacken.</li><li>Sicherung in „Dokumente“ anlegen.</li><li>Nur den Wochenordner freigeben, Modus „Manuell“.</li><li>Auftrag einfügen, Plan prüfen, Probe machen, Rückweg gehen.</li></ol>
+<div class="row"><h3>Dein Auftrag</h3><button class="pri" data-a="copy">Auftrag kopieren</button></div>${fb()}<pre id="order">${esc(ORDER)}</pre>
+<h3>Dein Lauf</h3><p>Die geplanten Minuten sind Schätzwerte. Wo du zögerst, fehlt deinem Auftrag wahrscheinlich eine Grenze.</p>
+<div class="run"><b>Block</b><b>Minuten</b><b>Hier habe ich gezögert</b>${TIME.map(([t,m],i)=>`<span>${t}<br><span class="small">geplant ${m}</span></span><input type="number" min="0" inputmode="numeric" id="t-m${i}" aria-label="${t}, gebrauchte Minuten" value="${esc(S.t['t-m'+i]||'')}"><input type="text" id="t-n${i}" aria-label="${t}, hier habe ich gezögert" value="${esc(S.t['t-n'+i]||'')}">`).join('')}</div>
+<h3>Checkliste</h3><div class="col">${CHECK.map((c,i)=>`<label class="blk"><input type="checkbox" id="c-${i}" data-c="${i}" ${S.chk.includes(i)?'checked':''}><b style="font-weight:400">${c}</b></label>`).join('')}</div>
+<h3>Wenn du mehr willst</h3><ul><li><b>Eine Grenze mehr:</b> Geh den großen Rückweg und starte neu mit einer Zusatzregel, etwa: „Bei zwei Fassungen bekommt die ältere den Zusatz _alt.“ Die Probe muss weiter bestehen.</li><li><b>Ein eigener Ordner:</b> Nimm höchstens 20 unwichtige Dateien als Kopie, ohne Kontoauszüge, Passwörter und Kundendaten. Leg vorher drei Stichproben fest.</li></ul>
+<p>Heb den Auftrag auf. In Kapitel 3 machst du ihn genauer, in Kapitel 8 wird daraus ein Skill, ab Kapitel 9 läuft er nach Zeitplan.</p>`
+];
+const HEAD=['Lern den Ordner kennen','Zuerst der Rückweg','Nur dieser eine Ordner','Bau den Auftrag','Lies den Plan','Sieh zu und halte an','Mach die Probe','Geh den Rückweg','Jetzt du, in echt'];
+const draw=()=>{
+  const act=document.activeElement?.dataset?.a;
+  $('#nav').innerHTML=NAV.map((n,i)=>`<button data-a="go:${i}" ${i===S.step?'aria-current="step"':''}>${has(i)?tick:''}${n}</button>`).join('');
+  $('#task').innerHTML=`<h2 tabindex="-1">${HEAD[S.step]}</h2>`+T[S.step]();
+  drawWin();save();
+  if(act){const e=[...document.querySelectorAll('[data-a]')].find(e=>e.dataset.a===act);(e||$('#task h2')).focus({preventScroll:true})}
+};
+const live=t=>$('#live').textContent=t.replace(/<[^>]+>/g,'');
+const see=id=>{const e=$(id);if(e)e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const A={
+go(i){S.step=+i;S.fb=null;S.sel=null;draw();const n=$('#nav [aria-current]'),v=$('#nav');v.scrollLeft=n.offsetLeft-v.offsetLeft-16;$('#task h2').focus({preventScroll:true});const y=$('#main').getBoundingClientRect().top+scrollY-10;if(scrollY>y)scrollTo(0,y)},
+open(id){S.sel=S.sel===id?null:id;if(!S.step)S.fb=null;draw();see('#pv')},
+trap(id){const k={scan:'name',img:'name',dup:'dup',nord:'dup',unb:'unb'}[id];
+ if(!k)say('bad',{an1:'Zwei Fassungen, aber kein Doppel: Preis und Umfang unterscheiden sich. Beide bleiben erhalten.',an2:'Zwei Fassungen, aber kein Doppel: Preis und Umfang unterscheiden sich. Beide bleiben erhalten.'}[id]||'Keine Falle. Der Inhalt sagt klar, worum es geht.');
+ else{S.traps[k]=id==='nord'?'dup':id;say('good',{scan:'Gefunden. Der Name sagt nichts, der Inhalt schon: eine Rechnung der Druckerei Falk.',img:'Gefunden. Auch „Scan_0042.pdf“ hat so einen Namen. Nur der Inhalt hilft weiter.',nord:'Gefunden. Dieselbe Rechnung NB-7731 liegt ein zweites Mal im Ordner.',dup:'Gefunden. Dieselbe Rechnung NB-7731 liegt schon im Ordner.',unb:'Gefunden. Wer das einordnet, rät. Richtig ist: ab nach „Klären“.'}[id]);if(Object.keys(S.traps).length===3)fin(0)}draw();see('#pv .fb')},
+bak(k){if(k==='doc'){S.bak=1;fin(1);say('good','Richtig. Claude bekommt diese Kopie nie zu sehen. Arbeite auch selbst nicht darin, sonst ist sie nur ein zweiter Arbeitsordner.')}
+ else say('bad',k==='in'?'Dann liegt die Sicherung im freigegebenen Ordner, und Claude könnte sie mit aufräumen. Leg sie woanders hin.':'Die Rückfrage schützt nur vor dem Löschen. Von Umbenennen, Verschieben und Überschreiben ist auf der Hilfeseite keine Rede.');draw()},
+app(k){S.fb=null;if(k==='1'&&S.app===1)S.app=0;else if(+k>=0)S.app=+k;
+ if(k==='no')say('','Für diese Übung brauchst du „Ordner hinzufügen“.');
+ if(k==='all')say('bad','Zu viel: Damit gibst du alles auf dem Schreibtisch frei. Nimm nur den Wochenordner.');
+ if(k==='docs')say('bad','Dort liegt deine Sicherung. Die darf Claude nicht sehen. Nimm nur den Wochenordner.');
+ if(k==='ever')say('bad','„Immer erlauben“ geht weiter als nötig. Für diese Übung reicht „Erlauben“.');
+ if(k==='0')say('','Abgebrochen. Claude hat keinen Zugriff.');
+ A.app3();draw()},
+app3(){if(S.app!==4)return;if(S.mode==='Manuell'){fin(2);say('good','Fertig eingerichtet. Mit „Erlauben“ hast du Änderungen in diesem Ordner schon vorab freigegeben. Claude kann also auch im Modus „Manuell“ ohne weitere Rückfrage umbenennen und verschieben. Deshalb zählen Sicherung und Plan.')}else say('','Der Ordner ist freigegeben. Stell jetzt noch „Auto“ auf „Manuell“.')},
+mode(){S.mode=S.mode==='Auto'?'Manuell':'Auto';S.fb=null;A.app3();draw()},
+send(){S.sent=1;S.sel=null;if(!miss().length)fin(3);draw();see('#res')},
+all(){S.blk=B.map(b=>b[0]);S.sent=0;draw()},
+undo(){S.sent=0;S.sel=null;draw();live('Ordner wiederhergestellt')},
+pq(i,v){S.pq[i]=+v;S.fb=null;draw()},
+cor(k){if(k==='b'){S.plan=1;say('good','Claude zeigt den geänderten Plan. Die zweite Rechnung steht jetzt unter „Klären“. Nun kannst du freigeben.')}else say('bad',k==='a'?'Zu ungenau. Claude müsste raten, was du meinst. Nenne Datei und Ziel.':'Das widerspricht deiner eigenen Grenze „Nichts löschen“. Ob die Rechnung wirklich doppelt ist, klärst du selbst.');draw()},
+ok(){if(S.plan){fin(4);say('good','Das war deine entscheidende Freigabe. Ab jetzt verändert Claude den Ordner.')}else say('bad','Halt, im Plan steckt noch ein Fehler. Beantworte zuerst die drei Fragen und schick deine Korrektur.');draw()},
+ev(v){const e=EV[S.ev];v=+v;if(v===e[1]){say('good',e[2]);S.ev++}else if(!v){say('',e[3]);S.ev++}else say('bad',e[3]);if(S.ev===5)fin(5);draw()},
+pr(i,v){S.pr[i]=+v;if(PR.every((q,j)=>S.pr[j]===q[2]))fin(6);draw()},
+fix(id){if(id==='img'){S.fix=1;S.fb=null}else say('bad','Diese Zeile stimmt. Gesucht ist das Foto, dessen Datum nicht zur Quittung passt.');draw()},
+back(i){i=+i;if(i===S.back){S.back++;S.sel=null;S.fb=null;if(S.back===4){fin(7);say('good','Zwölf Dateien, alte Namen. Du stehst wieder am Anfang und kannst den Auftrag verbessern. Findet Claude den Ordner danach nicht, gib ihn neu frei.')}}
+ else say('bad',['','Der alte Platz ist noch belegt. Mach ihn zuerst frei.','Dazu muss erst die Kopie der Sicherung am alten Platz liegen.','Nachzählen kommt zum Schluss, wenn alles wieder steht.'][i]);draw()},
+async copy(){try{await navigator.clipboard.writeText(ORDER);say('good','Kopiert. Füge den Auftrag in Claude ein.')}catch(e){say('','Das Kopieren hat dein Browser abgelehnt. Der Text ist markiert, kopier ihn von Hand.')}draw();if(!S.fb[0])getSelection().selectAllChildren($('#order'))},
+reset(){if(!armed){armed=1;$('#reset').textContent='Wirklich alles löschen?';setTimeout(()=>{armed=0;$('#reset').textContent='Von vorn beginnen'},4000);return}armed=0;$('#reset').textContent='Von vorn beginnen';S=fresh();draw();scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),o=S.fb;A[a](...r);if(S.fb&&S.fb!==o)live(S.fb[1])});
+document.addEventListener('change',e=>{const d=e.target.dataset,id=e.target.id;
+ if(d.b){S.blk=e.target.checked?[...S.blk,d.b]:S.blk.filter(x=>x!==d.b);S.sent=0;draw();$('#'+id).focus({preventScroll:true})}
+ if(d.c){S.chk=e.target.checked?[...S.chk,+d.c]:S.chk.filter(x=>x!==+d.c);save()}});
+document.addEventListener('input',e=>{if(/^t-/.test(e.target.id)){S.t[e.target.id]=e.target.value;save()}});
+const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&Array.isArray(o.done))S={...fresh(),...o};draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body></html>

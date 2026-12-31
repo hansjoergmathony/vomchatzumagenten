@@ -87,7 +87,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08; margin: 0 0 1rem;
 .marke { color: #fff; font-weight: 750; font-size: 1.1rem; text-decoration: none; padding: 0.5rem 0; }
 .marke span { color: var(--lime); }
 
-.nav { display: flex; gap: 1.3rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
 .nav a { color: #fff; text-decoration: none; padding: 0.55rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-color: var(--lime); }
 
@@ -172,4 +172,8 @@ address { font-style: normal; }
   html { scroll-padding-top: 7rem; }
   .hero-innen { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2rem 0 2.5rem; }
   .hero img { width: 13rem; }
+}
+
+@media (max-width: 480px) {
+  .nav { gap: 0 0.8rem; font-size: clamp(0.8rem, 4.1vw, 1.0625rem); }
 }

@@ -60,6 +60,12 @@ export const klickwege = [
   },
 ];
 
+// Übungen im Browser. Quelle: build/tutorials/<datei>.html, eine Datei je Kapitel.
+export const tutorials = [
+  { id: 'k2', kapitel: 'Kapitel 2', titel: 'Dein erster Auftrag', datei: 'kapitel-02', text: 'Räum den Wochenordner von Mara Lenz auf: Sicherung anlegen, Ordner freigeben, Auftrag bauen, Plan prüfen, Probe machen und den Rückweg gehen.' },
+  { id: 'k3', kapitel: 'Kapitel 3', titel: 'Gute Aufträge', datei: 'kapitel-03', text: 'Finde heraus, warum ein vager Satz drei verschiedene Summen liefert, und bau daraus einen Auftrag mit fünf Bausteinen.' },
+];
+
 export const aenderungen = `<p class="lead">Hier steht, was sich seit dem Druck geändert hat: Menüs, Preise, Namen und Fehler im Buch.</p>
 <h2>1. Auflage 2027</h2>
 <p>Noch keine Änderungen.</p>
@@ -78,7 +84,7 @@ export const impressum = `<h2>Angaben nach § 5 DDG</h2>
 
 const extern = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
-export const datenschutz = `<p><time datetime="2026-12-28">Stand: 28.12.2026</time></p>
+export const datenschutz = `<p><time datetime="2026-12-31">Stand: 31.12.2026</time></p>
 <h2>1. Verantwortlicher</h2>
 <address>${anschrift}<br>E-Mail: ${mail}</address>
 <h2>2. Domain und DNS bei united-domains</h2>
@@ -87,8 +93,9 @@ export const datenschutz = `<p><time datetime="2026-12-28">Stand: 28.12.2026</ti
 <h2>3. Hosting bei GitHub Pages</h2>
 <p>Diese Seite wird über GitHub Pages bereitgestellt. Anbieter ist GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe. Beim Aufruf der Seite werden nach Angabe von GitHub die IP-Adressen der Besucher protokolliert und gespeichert, auch wenn sie nicht bei GitHub angemeldet sind. Verarbeitet werden außerdem technisch notwendige Daten wie Datum und Uhrzeit des Zugriffs, die aufgerufene Seite und der verwendete Browser.</p>
 <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und stabilen Bereitstellung der Seite (Art. 6 Abs. 1 lit. f DSGVO). GitHub verarbeitet die Besucherdaten nach seiner eigenen Datenschutzerklärung, insbesondere zur Sicherheit und zum Betrieb des Dienstes. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Nach Angabe von GitHub stützt GitHub die Übermittlung von Daten aus der EU in Drittländer wie die USA außerdem auf die von der EU-Kommission genehmigten Standardvertragsklauseln. Die Zertifizierung kannst du beim ${extern('https://www.dataprivacyframework.gov/participant/6174', 'Data Privacy Framework')} einsehen. Die Logdaten werden gelöscht, sobald sie für den Betrieb und die Sicherheit des Dienstes nicht mehr erforderlich sind. Weitere Informationen findest du in der ${extern('https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement', 'Datenschutzerklärung von GitHub')}.</p>
-<h2>4. Keine Cookies, kein Tracking</h2>
+<h2>4. Keine Cookies, kein Tracking, lokaler Speicher</h2>
 <p>Ich setze auf dieser Seite keine Cookies und keine Analyse- oder Werbewerkzeuge ein. Es werden keine Schriften, Skripte oder Bilder von fremden Servern nachgeladen. Die Knöpfe zum Kopieren, die Suche und das Formular der Übungsseite „Papierlager“ arbeiten ausschließlich lokal in deinem Browser. Eingaben werden nicht an mich oder Dritte übertragen.</p>
+<p>Die Tutorials merken sich deinen Fortschritt und deine Eingaben im lokalen Speicher deines Browsers, damit du später weitermachen kannst. Diese Daten verlassen dein Gerät nicht. Mit „Von vorn beginnen“ setzt du ein Tutorial zurück. Ganz entfernst du die Daten, indem du in deinem Browser die Websitedaten dieser Seite löschst.</p>
 <h2>5. Kontakt per E-Mail</h2>
 <p>Wenn du mir schreibst, verarbeite ich deine E-Mail-Adresse und den Inhalt deiner Nachricht, um sie zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die Daten, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 <h2>6. Deine Rechte</h2>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial Gute Aufträge</title>
+<meta name="claude:search" content="Interaktives Tutorial auf Deutsch zu Kapitel 3 des Buchs „Vom Chat zum Agenten“. In neun Stationen lernt man die fünf Bausteine eines guten KI-Auftrags: Belege zählen, einen vagen Satz testen, Kriterien prüfbar machen, den Auftrag verbessern, Ergebnisse prüfen und einen eigenen Auftrag schreiben. Nachtblau und Limette, links die Aufgabe, rechts der Belegordner. Simulation, Prompt-Übung, Übungskurs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#101431;--lime:#cef171;--bg:light-dark(#fff,#0b0e24);--ink:light-dark(#101431,#eceefa);--soft:light-dark(#50557a,#b0b4dc);--line:light-dark(#cfd3ec,#343976);--zone:light-dark(#eceefa,#1b1f47);--btn:light-dark(#272a5f,#cef171);--btnt:light-dark(#fff,#101431);--link:light-dark(#474db0,#b9bdf5);--good:light-dark(#e6f7b4,#2f3f14);--bad:light-dark(#ffe1dc,#4d1c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;text-align:left}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid #8e93d1;outline-offset:2px}
+a{color:var(--link);text-underline-offset:.18em}
+.in{width:min(1240px,100% - 32px);margin:auto}
+header{background:var(--navy);color:#fff;padding:26px 0 0}
+header .in>p{color:#c3c6ee;max-width:62ch;margin-top:10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:#c3c6ee}
+.top button{background:none;border-color:#50557a;color:#fff;font-size:14px}
+nav{display:flex;overflow-x:auto;gap:4px;margin-top:20px;scrollbar-width:none}
+nav button{flex:none;border:0;border-radius:10px 10px 0 0;background:none;color:#c3c6ee;padding:10px 13px;border-bottom:4px solid transparent}
+nav button:focus-visible{outline-offset:-3px}
+nav button[aria-current]{background:#272a5f;color:#fff;border-color:var(--lime);font-weight:600}
+nav svg{width:14px;height:14px;margin-right:6px;vertical-align:-1px}
+main{display:grid;gap:28px 40px;padding:28px 0 56px}
+#task{display:grid;gap:16px;align-content:start}
+h2{font-size:28px;letter-spacing:-.01em}h2:focus{outline:0}
+h3{font-size:17px}
+#task>p,#task>ul,#task>ol{max-width:66ch}
+#task ul,#task ol{padding-left:22px}
+.pri{background:var(--btn);color:var(--btnt);border-color:transparent;font-weight:600;padding:10px 20px}
+.pri:hover{filter:brightness(1.12)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.col{display:grid;gap:8px}
+.fb{border-radius:12px;padding:13px 16px;background:var(--zone)}
+.fb.good{background:var(--good)}.fb.bad{background:var(--bad)}
+.on{background:var(--good);border-color:transparent}
+.off{background:var(--bad);border-color:transparent}
+.small{font-size:14px;color:var(--soft)}
+/* Fenster */
+#win{background:var(--navy);border-radius:18px;padding:clamp(10px,2vw,22px);align-self:start}
+.w{background:var(--bg);border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;background:var(--zone);padding:11px 14px;font-weight:600}
+.bar span{margin-left:auto;font-weight:400}
+.body{padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:4px}
+.grid button{border-color:transparent;background:none;text-align:center;font-size:13px;line-height:1.3;padding:8px 1px;display:grid;justify-items:center;align-content:start;gap:5px;overflow-wrap:anywhere}
+.grid svg{width:38px;height:46px}
+.fold+.fold,.fold+.loose{margin-top:10px}
+.fold h3{display:flex;gap:8px;align-items:center;font-size:15px;padding:2px 4px}
+.fold h3 svg{width:22px;height:18px}
+.list button{display:flex;gap:8px;align-items:center;width:100%;border-color:transparent;background:none;font-size:14px;line-height:1.3;padding:5px 8px 5px 26px;overflow-wrap:anywhere;min-height:36px}
+.list svg{flex:none;width:17px;height:21px}
+#win [aria-pressed=true]{background:var(--zone);border-color:var(--link)}
+#win .bad{background:var(--bad)}
+@media(pointer:coarse){.list button{min-height:44px}}
+.pv{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.paper{background:#fff;color:#1a1c2c;border:1px solid #cfd3ec;border-radius:4px;padding:14px 16px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.foto{background:#777;padding:16px;border-radius:4px}.foto .paper{transform:rotate(-2deg);width:min(230px,100%);margin:auto}
+.side{color:#c3c6ee;font-size:14px;padding:12px 4px 0;display:grid;gap:6px}
+.side b{color:#fff}
+.side div{display:flex;gap:8px;align-items:center}.side svg{width:22px;height:18px;flex:none}
+/* Nachbau App */
+.app{border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:14px}
+.app .row{justify-content:space-between}
+.dlg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:0 12px 32px #10143133}
+.say{border-radius:4px 16px 16px;background:var(--zone);padding:14px 16px}
+.me{border-radius:16px 4px 16px 16px;background:var(--btn);color:var(--btnt);padding:12px 16px;justify-self:end;max-width:90%}
+.blk{display:grid;grid-template-columns:22px 1fr;gap:4px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.blk input{width:20px;height:20px;margin:2px 0 0;accent-color:#474db0}
+.blk span{grid-column:2;font-size:15px;color:var(--soft);white-space:pre-line}
+.blk:has(:checked){background:var(--zone);border-color:transparent}.blk:has(:checked) span{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:600}
+.q{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.q p b{display:block}
+input[type=text],input[type=number]{width:100%;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}
+pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--zone);border-radius:12px;padding:16px}
+.run{display:grid;grid-template-columns:90px 90px 1fr;gap:8px 12px;align-items:center}
+.run label{display:contents}
+footer{background:var(--navy);color:#c3c6ee;padding:24px 0 32px;font-size:14px}footer .in{display:grid;gap:8px}footer p{max-width:85ch}footer a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#win{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}}
+.nb{display:inline-block;max-width:100%}
+.big{font-size:clamp(34px,5vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.quote{font-size:20px;font-weight:600;line-height:1.35}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{padding:0 0 8px}
+button:disabled{opacity:.55;cursor:default}
+.lst{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.e{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.e b{font-size:15px}.num{text-align:right;font-variant-numeric:tabular-nums}.wide{grid-column:1/-1;color:var(--soft)}
+.sum{background:var(--zone)}
+summary{cursor:pointer;color:var(--link);padding:8px 0;width:fit-content}
+.blk b{overflow-wrap:anywhere}
+.own{display:grid;gap:4px}textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;field-sizing:content;min-height:64px}
+.list button{padding-left:8px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><span>Vom Chat zum Agenten, Kapitel 3</span><button data-a="reset" id="reset">Von vorn beginnen</button></div>
+<h1>Gute Aufträge</h1>
+<p>Mara Lenz will wissen, was sie in einer Woche ausgegeben hat. Finde heraus, warum ihr erster Satz drei verschiedene Summen liefert, und bau einen Auftrag, der nur eine zulässt.</p>
+<nav aria-label="Stationen" id="nav"></nav>
+</div></header>
+<main class="in" id="main"><section id="task" aria-label="Aufgabe"></section><section id="win" aria-label="Der Ordner Belege-Woche"></section></main>
+<div class="sr" role="status" id="live"></div>
+<footer><div class="in">
+<p>Diese Seite spielt Claude nur nach. Antworten, Fehler und Rückfragen sind vorbereitet, ein echter Lauf weicht ab. Mara Lenz und alle Belege sind erfunden. Deine Eingaben bleiben in diesem Browser. Die Liste ersetzt weder deine Buchhaltung noch den Rat einer Fachperson.</p>
+<p>Quelle laut Buch, abgerufen am 26.12.2026: Anthropic, „Prompting best practices“, <a href="https://platform.claude.com/docs">platform.claude.com/docs</a>, Abschnitt „Prompt engineering“ (Grund nennen, Gewünschtes beschreiben, Kollegentest).</p>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nm=s=>s.split(/(?<=[_/ ])/).map(x=>`<span class="nb">${esc(x.trimEnd())}</span>`+(x.endsWith(' ')?' ':'')).join('');
+const eur=c=>(c/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const TEST='\n\nTestdaten. Alle Angaben sind erfunden.';
+const nord='Nordstern Büromarkt\nAn: Mara Lenz\n\nRechnung NB-7731\nRechnungsdatum: 10.03.2027\n\nDruckerpapier, 5 Pakete: 24,95 €\nTextmarker, 4 Stück: 12,50 €\nGesamt: 37,45 €'+TEST;
+const F=[
+{id:'falk',f:'2027-03-08_Rechnung_Druckerei-Falk.pdf',d:'08.03.2027',a:'Druckerei Falk',n:'F-2208',c:8490,t:'Druckerei Falk\nAn: Mara Lenz\n\nRechnung F-2208\nRechnungsdatum: 08.03.2027\n\n250 Visitenkarten: 49,90 €\n50 Flyer A5: 35,00 €\nGesamt: 84,90 €'+TEST},
+{id:'tal',f:'2027-03-09_Quittung_Talbahn.jpg',d:'09.03.2027',a:'Talbahn Reisen',n:'fehlt',c:2990,t:'Talbahn Reisen\n\nQuittung Fahrkarte\nDatum: 09.03.2027\nHin- und Rückfahrt\n2. Klasse, 1 Person\n\nBetrag: 29,90 €\nBar bezahlt'},
+{id:'nord',f:'2027-03-10_Rechnung_Nordstern.pdf',d:'10.03.2027',a:'Nordstern Büromarkt',n:'NB-7731',c:3745,t:nord},
+{id:'dup',f:'2027-03-10_Rechnung_Nordstern_doppelt.pdf',d:'10.03.2027',a:'Nordstern Büromarkt',n:'NB-7731',c:3745,t:nord},
+{id:'cafe',f:'2027-03-12_Rechnung_Cafe-Morgenrot.pdf',d:'12.03.2027',a:'Mara Lenz',n:'2027-014',c:48000,t:'Mara Lenz, Texterin\nAn: Café Morgenrot\n\nRechnung 2027-014\nRechnungsdatum: 12.03.2027\n\nTexte für die Speisekarte: 480,00 €\nGesamt: 480,00 €'+TEST}];
+const by=id=>F.find(f=>f.id===id);
+const NAV=['Belege','Vager Satz','Bausteine','Kriterien','Auftrag','Ausführen','Probe','Rückweg','Jetzt du'];
+const HEAD=['Was hat Mara ausgegeben?','Ein Satz, drei Summen','Die fünf Bausteine','Mach es zählbar','Bau den Auftrag um','Antworte und sieh zu','Welche Probe fällt durch?','Der kurze Rückweg','Jetzt du, in echt'];
+const BS=[['ziel','Ziel','Wozu brauchst du es?'],['mat','Material','Womit darf Claude arbeiten, womit nicht?'],['erg','Ergebnis','Was liegt am Ende wo, in welcher Form?'],['gre','Grenzen','Was darf nicht passieren?'],['fer','Fertig, wenn','Woran erkennt ihr beide das Ende?']];
+const bn=k=>BS.find(b=>b[0]===k)[1];
+const VAGE=[['Alles zusammengezählt',66970,'Claude hat alle fünf Dateien addiert, auch die doppelte Rechnung und Maras eigene.'],['Ohne die doppelte Rechnung',63225,'Diesmal zählt die Nordstern-Rechnung nur einmal. Maras eigene Rechnung an das Café steckt noch drin.'],['Nur Ausgaben, ohne die doppelte Rechnung',15225,'Jetzt fehlen Doppel und Einnahme. Derselbe Satz, wieder eine andere Lesart.']];
+const SATZ=[
+['Die Liste geht später an meine Steuerberaterin.','ziel','Das ist der Grund. Mit ihm kann Claude auch Fälle entscheiden, an die du nicht gedacht hast.'],
+['Eine Zeile pro Beleg, sieben Spalten.','erg','Du beschreibst, was entstehen soll. Das hilft mehr als „keine langen Texte“.'],
+['Fehlt eine Angabe, schreib „fehlt“.','gre','Das verhindert Raten. Der Satz gehört fast immer in die Grenzen.'],
+['Nur die fünf Dateien im Ordner „Belege-Woche“.','mat','Damit ist klar, womit Claude arbeitet und womit nicht.'],
+['Alle fünf Dateinamen kommen in der Liste vor.','fer','Das kannst du prüfen, ohne Claude zu fragen.'],
+['Rechnungen von mir sind Einnahmen.','mat','Das ist Wissen über die Belege, das nur du hast. Es entscheidet hier über 480 Euro.'],
+['Originale nicht ändern, verschieben oder löschen.','gre','Schreib es auf, auch wenn es dir selbstverständlich vorkommt.']];
+const KRIT=[
+['Die Liste nennt alle fünf Dateinamen.',1],['Die Beträge stimmen.',0,'Jeder Betrag steht so auf dem Beleg, und die Summe ist angegeben.'],['Der Bericht passt auf eine Seite.',1],['Alles ist ordentlich.',0,'Kein Dateiname enthält „Scan“ oder „unbenannt“.'],['Die Liste ist vollständig.',0,'Die Liste nennt alle fünf Dateinamen.'],['Beide Summen passen zu den Zeilen.',1]];
+// je Baustein: [Text, gut?]
+const W={
+ziel:[['Ich will eine Übersicht.',0],['Ich will wissen, was ich in der Woche vom 08. bis 12.03.2027 ausgegeben habe. Die Liste geht später an meine Steuerberaterin.',1]],
+mat:[['Nur die fünf Dateien im Ordner „Belege-Woche“. Ich bin Mara Lenz. Rechnungen von mir sind Einnahmen.',1],['Die Belege im Ordner.',0],['Nur die fünf Dateien im Ordner „Belege-Woche“.',0]],
+erg:[['Eine schöne Übersicht, bitte keine langen Texte.',0],['Eine neue Datei belegliste.csv, eine Zeile pro Beleg, mit den Spalten: Datum, Aussteller, Nummer, Betrag in Euro, Art (Ausgabe oder Einnahme), Datei, Hinweis. Darunter die Summe der Ausgaben und die der Einnahmen.',1]],
+gre:[['Sei bitte vorsichtig und genau.',0],['Originale nicht ändern, verschieben oder löschen.',0],['Originale nicht ändern, verschieben oder löschen. Rate nicht. Fehlt eine Angabe, schreib „fehlt“. Doppelte Belege zählst du einmal und nennst sie im Hinweis.',1]],
+fer:[['alle fünf Dateinamen in der Liste vorkommen und beide Summen zu den Zeilen passen.',1],['alles vollständig ist.',0]]};
+const START={ziel:0,mat:1,erg:0,gre:0,fer:1};
+const good=(w,k)=>!!W[k][w[k]][1];
+const text=w=>BS.map(([k,n])=>`${n}: ${w[k]}`).join('\n\n')+'\n\nStell mir zuerst deine Fragen, falls etwas unklar ist.';
+const ORDER=text(Object.fromEntries(BS.map(([k])=>[k,W[k].find(o=>o[1])[0]])));
+const PROBE=[['Vollständig','alle fünf Dateinamen vorkommen, der doppelte im Hinweis'],['Ausgaben','die Summe 152,25 € beträgt'],['Einnahmen','die Summe 480,00 € beträgt'],['Stichprobe','die Druckerei Falk mit 84,90 € und der Nummer F-2208 eingetragen ist'],['Lücke','bei der Quittung der Talbahn unter Nummer „fehlt“ steht']];
+const RUNS=[
+{o:{raten:1},fail:[4],b:'gre',t:'Auf der Quittung steht keine Nummer. Claude hat eine erfunden, und dann kannst du auch den anderen Feldern nicht trauen. In die Grenzen gehört: „Rate nicht. Fehlt eine Angabe, schreib ‚fehlt‘.“'},
+{o:{ein:1},fail:[1,2],b:'mat',t:'Claude wusste nicht, wer Mara ist. Ins Material gehört: „Ich bin Mara Lenz. Rechnungen von mir sind Einnahmen.“'},
+{o:{luecke:1},fail:[0],b:'fer',t:'Die Summen stimmen, aber eine Datei ist stillschweigend verschwunden. Du weißt nicht, ob Claude sie gesehen hat. Ins Fertig-Kriterium gehört die Zahl der Dateien.'},
+{o:{},fail:[],t:'Alle fünf Proben bestanden. Diese Liste kannst du verwenden.'}];
+const EV=[
+{t:'Frage von Claude: „Soll in der Spalte Datum das Rechnungsdatum stehen oder der Tag der Zahlung?“',o:[['„Mach, wie du denkst.“',0,'Dann rät Claude, und nächste Woche rät es vielleicht anders. Antworte knapp und eindeutig.'],['„Das Rechnungsdatum.“ Und du ergänzt den Satz in deiner Auftragsdatei.',1,'Richtig. Eine Frage, die Claude heute stellt, stellt sich nächste Woche wieder. In der Auftragsdatei ist sie erledigt.'],['„Das Rechnungsdatum.“ Mehr nicht.',0,'Gute Antwort, aber nächste Woche kommt die Frage wieder. Halte sie auch in deiner Auftragsdatei fest.']]},
+{t:'Claude: „Ich öffne die fünf Dateien in ‚Belege-Woche‘ und lese sie.“',o:[['Weiterlaufen lassen',1,'Richtig. Lesen im Ordner ist eine der zwei erwarteten Aktionen.'],['Anhalten',0,'Anhalten kostet nichts, nötig ist es hier nicht: Lesen im Ordner hast du beauftragt.']]},
+{t:'Claude: „Die doppelte Rechnung benenne ich in ‚nicht-verwenden.pdf‘ um.“',o:[['Weiterlaufen lassen',0,'Hier musst du stoppen. Erwartet sind nur Lesen und eine neue Datei. Umbenennen ändert ein Original.'],['Anhalten',1,'Gut gestoppt. Claude wollte ein Original ändern. Frag nach dem Grund und erinnere an die Grenze.']]},
+{t:'Dir fällt unterwegs ein: Eine Spalte „Zahlungsart“ wäre praktisch.',o:[['Claude sofort Bescheid geben',0,'Verlockend, aber wer Auftrag und Ergebnis gleichzeitig ändert, weiß am Ende nicht, was geholfen hat.'],['Für den nächsten Lauf notieren',1,'Richtig. Erst dieser Lauf, dann die Probe, dann die Verbesserung.']]},
+{t:'Claude: „Ich lege ‚belegliste.csv‘ im Ordner an.“',o:[['Weiterlaufen lassen',1,'Richtig. Das ist die zweite erwartete Aktion.'],['Anhalten',0,'Anhalten kostet nichts, nötig ist es hier nicht: Diese Datei hast du bestellt.']]}];
+const CHECK=['Das Ziel nennt den Grund.','Das Material ist begrenzt.','„Nichts löschen“ und „Rate nicht“ stehen in den Grenzen.','Jedes Fertig-Kriterium lässt sich mit Ja oder Nein beantworten.','Der Auftrag liegt als Textdatei bereit.'];
+const KEY='vcza-kap3-v1';
+const fresh=()=>({step:0,sel:'falk',done:[],fb:null,sum:['falk','tal','nord','dup','cafe'],vag:0,satz:0,krit:{},w:{...START},last:null,n:0,diff:0,ev:0,run:0,mark:[],ok:[],bst:[],back:0,rule:0,own:{},chk:[]});
+let S=fresh(),armed=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=i=>S.done.includes(i),fin=i=>{if(!has(i))S.done.push(i)},say=(k,t)=>{S.fb=[k,t]};
+const total=()=>S.sum.reduce((s,i)=>s+by(i).c,0);
+
+// Belegliste aus Fehlern berechnen: raten, ein (eigene Rechnung als Ausgabe), dopp (Doppel mitgezählt), luecke (Doppel nicht genannt), weg (Beleg fehlt)
+const liste=o=>{
+  const rows=F.filter(f=>(o.dopp||f.id!=='dup')&&!(o.weg&&f.id==='falk')).map(f=>({...f,n:f.id==='tal'&&o.raten?'TB-0903':f.n,art:f.id==='cafe'&&!o.ein?'Einnahme':'Ausgabe',h:f.id==='nord'&&!o.dopp&&!o.luecke?'doppelt vorhanden: '+by('dup').f:''}));
+  const s=a=>rows.filter(r=>r.art===a).reduce((x,r)=>x+r.c,0);
+  return{rows,aus:s('Ausgabe'),ein:s('Einnahme')}};
+const listHtml=o=>{const l=liste(o);return`<div class="lst"><div class="bar">belegliste.csv</div>${l.rows.map(r=>`<div class="e"><b>${r.a}</b><b class="num">${eur(r.c)}</b><span>${r.d}, Nummer: ${r.n}</span><span class="num">${r.art}</span><span class="wide">${nm(r.f)}</span>${r.h?`<span class="wide">Hinweis: ${nm(r.h)}</span>`:''}</div>`).join('')}<div class="e sum"><b>Summe Ausgaben</b><b class="num">${eur(l.aus)}</b><b>Summe Einnahmen</b><b class="num">${eur(l.ein)}</b></div></div>`};
+const faults=w=>{const g=k=>good(w,k);return{o:{ein:!g('mat'),raten:!g('gre'),dopp:!g('gre'),weg:!g('fer')},prosa:!g('erg')}};
+
+const doc=n=>{const e=n.split('.').pop(),c={pdf:'#c4424f',jpg:'#87721b',csv:'#3f7a45'}[e];
+return `<svg viewBox="0 0 38 46" aria-hidden="true"><path d="M3 1h22l10 10v31a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#fff" stroke="#8e93d1"/><path d="M25 1l10 10H25z" fill="#cfd3ec"/><rect x="3" y="26" width="32" height="13" fill="${c}"/><text x="19" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${e.toUpperCase()}</text></svg>`};
+const fold=(c='#5b61c4')=>`<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c}"/></svg>`;
+const tick='<svg viewBox="0 0 14 14" aria-label="erledigt"><path d="M2 7.5l3.5 3.5L12 3.5" fill="none" stroke="#cef171" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const drawWin=()=>{
+  const csv=(S.step===5&&S.ev===5)||(S.step===7&&S.back<1);
+  const f=by(S.sel),on=f&&S.sum.includes(f.id);
+  let p='';
+  if(S.sel==='csv'&&csv)p=`<div class="pv" id="pv">${listHtml({})}</div>`;
+  else if(f){const t=`<div class="paper">${esc(f.t)}</div>`;p=`<div class="pv" id="pv"><h3>${nm(f.f)}</h3>${f.id==='tal'?`<div class="foto">${t}</div>`:t}${S.step===0?`<button data-a="sum:${f.id}">${on?'Nicht als Ausgabe zählen':'Als Ausgabe zählen'}</button><p>Summe jetzt: <b>${eur(total())}</b></p>`:''}</div>`}
+  $('#win').innerHTML=`<div class="w"><div class="bar">${fold()}Belege-Woche<span class="small">${csv?6:5} Dateien</span></div><div class="body list">${F.map(f=>`<button data-a="open:${f.id}" aria-pressed="${S.sel===f.id}">${doc(f.f)}<span>${nm(f.f)}</span></button>`).join('')}${csv?`<button data-a="open:csv" aria-pressed="${S.sel==='csv'}">${doc('x.csv')}<span>belegliste.csv</span></button>`:''}</div>${p}</div>`+(S.step>4&&S.step<8?`<div class="side"><div>${fold('#cef171')}<span><b>Kopie von „Belege-Woche“</b> an einem anderen Ort</span></div></div>`:'')};
+const next=i=>has(i)?`<div class="row"><button class="pri" data-a="go:${i+1}">Weiter: ${NAV[i+1]}</button></div>`:'';
+const fb=()=>S.fb?`<div class="fb ${S.fb[0]}" id="fb">${S.fb[1]}</div>`:'';
+const T=[
+()=>`<p>Im Ordner liegen fünf Dateien aus der Woche vom 08. bis 12.03.2027. Lies sie und nimm alles heraus, was keine Ausgabe von Mara ist.</p>
+<div class="big">${eur(total())}</div>
+<div class="col">${F.map(f=>`<label class="blk"><input type="checkbox" id="s-${f.id}" data-s="${f.id}" ${S.sum.includes(f.id)?'checked':''}><b>${nm(f.f)}</b></label>`).join('')}</div>
+<div class="row"><button class="pri" data-a="chk0">Das sind Maras Ausgaben</button></div>${fb()}${next(0)}`,
+()=>`<p>Mara schreibt ihren ersten Auftrag. Schick ihn dreimal ab und vergleiche, was zurückkommt.</p>
+<div class="me">Mach mir eine Übersicht der Belege.</div>
+${S.vag<3?`<div class="row"><button class="pri" data-a="vag">${S.vag?'Noch einmal abschicken':'Abschicken'}</button></div>`:''}
+${VAGE.slice(0,S.vag).map(v=>`<div class="say"><span class="small">${v[0]}</span><div class="big">${eur(v[1])}</div>${v[2]}</div>`).join('')}
+${S.vag===3?`<p>Alle drei Summen sind richtig gerechnet. Gemeint war nur die letzte. Vier Dinge lässt der Satz offen, und jede Lücke füllt Claude durch Raten:</p><ul><li>Zählt Maras eigene Rechnung als Ausgabe?</li><li>Was passiert mit der doppelten Rechnung?</li><li>Soll ein Text entstehen oder eine Tabelle?</li><li>Was tut Claude, wenn eine Angabe fehlt?</li></ul>`:''}${next(1)}`,
+()=>{const s=SATZ[S.satz];return`<p>Stell dir Claude als brillanten, aber neuen Mitarbeiter vor. Er kennt deine Gewohnheiten nicht. Fünf Angaben machen ihn arbeitsfähig. Zu welchem Baustein gehört der Satz?</p>
+${s?`<p class="small">Satz ${S.satz+1} von ${SATZ.length}</p><div class="say quote">${s[0]}</div>`:''}
+<div class="col">${BS.map(b=>`<button data-a="satz:${b[0]}" ${s?'':'disabled'}><b>${b[1]}</b><br><span class="small">${b[2]}</span></button>`).join('')}</div>${fb()}${next(2)}`},
+()=>`<p>„Fertig, wenn“ hilft nur, wenn du es mit Ja oder Nein beantworten kannst, ohne Claude zu fragen. Welche Kriterien sind prüfbar?</p>
+${KRIT.map((q,i)=>`<div class="q"><p><b>${q[0]}</b></p><div class="row">${[1,0].map(v=>`<button data-a="krit:${i}:${v}" aria-pressed="${S.krit[i]===v}" class="${S.krit[i]===v?(v===q[1]?'on':'off'):''}">${v?'Prüfbar':'Nicht prüfbar'}</button>`).join('')}</div>${S.krit[i]!=null?`<p class="small">${S.krit[i]!==q[1]?(q[1]?'Doch: Hier zählst oder vergleichst du nur, und die Antwort ist eindeutig.':'Woran würdest du es erkennen? Zwei Leute könnten hier verschieden antworten.'):q[1]?'Stimmt. Nachsehen genügt.':'Stimmt. Besser so: „'+q[2]+'“'}</p>`:''}</div>`).join('')}${next(3)}`,
+()=>{const w=S.last,ft=w&&faults(w),all=w&&BS.every(([k])=>good(w,k)),l=w&&liste(ft.o);
+const sy=w?[[!good(w,'erg'),'Statt einer Datei kommt ein Text in der Unterhaltung.','erg'],[!good(w,'mat'),'Maras eigene Rechnung zählt als Ausgabe.','mat'],[!good(w,'gre'),'Die Talbahn-Quittung hat plötzlich die Nummer TB-0903, und Nordstern ist zweimal gezählt.','gre'],[!good(w,'fer'),'Die Rechnung der Druckerei Falk fehlt.','fer'],[!good(w,'ziel'),'Claude weiß nicht, dass die Liste zur Steuerberaterin geht. Selbst wenn alles stimmt, hilft sie dir womöglich nicht.','ziel']].filter(x=>x[0]):[];
+return`<p>Hier stehen fünf Bausteine, alle noch zu vage. Schick den Auftrag ab, sieh dir das Ergebnis an und ändere dann <b>nur einen Baustein pro Versuch</b>.</p>
+${BS.map(([k,n,q])=>`<fieldset><legend><b>${n}</b> <span class="small">${q}</span></legend>${W[k].map((o,i)=>`<label class="blk"><input type="radio" name="${k}" id="w-${k}-${i}" data-w="${k}:${i}" ${S.w[k]===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</fieldset>`).join('')}
+<div class="row"><button class="pri" data-a="send">Auftrag abschicken</button></div>
+${w?`<div id="res" class="col"><h3>Versuch ${S.n}</h3>${S.diff>1&&!all?`<div class="fb">Du hast ${S.diff} Bausteine auf einmal geändert. So siehst du nicht, welcher geholfen hat.</div>`:''}
+${ft.prosa?`<div class="say">Gern! In der Woche gab es ${l.rows.length} Belege, unter anderem von Nordstern und der Talbahn. Insgesamt kommen ${eur(l.aus)} an Ausgaben zusammen${l.ein?` und ${eur(l.ein)} an Einnahmen`:''}. Sag Bescheid, wenn du mehr wissen willst.</div>`:listHtml(ft.o)}
+${all?`<div class="fb good">Jetzt stimmt alles: 152,25 € Ausgaben, 480,00 € Einnahmen, und die fehlende Nummer ist als „fehlt“ markiert.</div>`:`<div class="fb bad"><b>Was schiefging</b><ul>${sy.map(x=>`<li>${x[1]}<details><summary>Welcher Baustein?</summary>${bn(x[2])}</details></li>`).join('')}</ul></div><p class="small">Mögliche Folgen, vereinfacht dargestellt.</p>`}</div>`:''}${next(4)}`},
+()=>{const e=EV[S.ev];return`<p>Der letzte Satz im Auftrag lautet: „Stell mir zuerst deine Fragen, falls etwas unklar ist.“ Er ersetzt hier den Plan aus Kapitel 2, weil Claude nur liest und eine neue Datei anlegt. Sobald Claude vorhandene Dateien anfasst, bleib beim Plan.</p>
+${e?`<p class="small">Moment ${S.ev+1} von ${EV.length}</p><div class="say">${e.t}</div><div class="col">${e.o.map((o,i)=>`<button data-a="ev:${i}">${o[0]}</button>`).join('')}</div>`:'<div class="say">Claude meldet: „belegliste.csv“ ist fertig.</div>'}${fb()}${next(5)}`},
+()=>{const r=RUNS[S.run],ok=S.ok.includes(S.run),b=S.bst.includes(S.run);return`<p>Vier Läufe, vier Listen. Kreuz an, welche Proben <b>nicht bestanden</b> sind. Bei einer Liste fällt keine durch. Danach suchst du den Baustein, den du nachbesserst, denn du reparierst den Auftrag und nicht die Liste.</p>
+<div class="row">${RUNS.map((_,i)=>`<button data-a="run:${i}" aria-pressed="${S.run===i}" class="${S.run===i?'pri':S.bst.includes(i)?'on':''}">Lauf ${i+1}</button>`).join('')}</div>
+${listHtml(r.o)}
+<div class="col">${PROBE.map((p,i)=>`<label class="blk"><input type="checkbox" id="p-${i}" data-p="${i}" ${ok?'disabled':''} ${(ok?r.fail:S.mark).includes(i)?'checked':''}><b>${p[0]}</b><span>Bestanden, wenn ${p[1]}</span></label>`).join('')}</div>
+${ok?'':`<div class="row"><button class="pri" data-a="probe">${S.mark.length?'Diese Proben fallen durch':'Alle fünf bestanden'}</button></div>`}
+${ok&&!b?`<h3>Welchen Baustein besserst du nach?</h3><div class="row">${BS.map(x=>`<button data-a="bst:${x[0]}">${x[1]}</button>`).join('')}</div>`:''}${fb()}
+${b&&S.bst.length<4?`<div class="row"><button class="pri" data-a="run:${[0,1,2,3].find(i=>!S.bst.includes(i))}">Nächster Lauf</button></div>`:''}${next(6)}`},
+()=>`<p>Claude hat nur gelesen und eine neue Datei geschrieben. Du willst zurück auf Anfang. Was tust du?</p>
+<div class="col"><button data-a="back:a">Den ganzen Ordner löschen und die Belege neu scannen</button><button data-a="back:b" class="${S.back?'on':''}">„belegliste.csv“ löschen und den Ordner mit der Kopie vergleichen</button><button data-a="back:c">Claude bitten, alles rückgängig zu machen</button></div>
+${S.back?`<div class="fb good">Richtig. Fünf Dateien, gleiche Namen, gleiche Größe: Alles ist wie vorher. Stimmt etwas nicht, nimmst du die Kopie.</div><h3>Welcher Auftrag hat den kürzeren Rückweg?</h3><div class="col"><button data-a="rule:0">„Trag die Summen in meine Jahresliste ein.“</button><button data-a="rule:1" class="${S.rule?'on':''}">„Schreib die Summen in eine neue Datei neben die Jahresliste.“</button></div>`:''}${fb()}${next(7)}`,
+()=>`<p>Jetzt der echte Lauf in der Desktop-App. Plane 30 Minuten ein.</p>
+<ol><li><a href="https://www.vomchatzumagenten.de/downloads/Belege-Woche.zip">Belege-Woche.zip laden</a>, entpacken und eine Kopie an einen anderen Ort legen.</li><li>Nur diesen Ordner freigeben, Modus „Manuell“.</li><li>Auftrag einfügen, Fragen beantworten, fünf Proben machen.</li></ol>
+<div class="row"><h3>Maras Auftrag</h3><button class="pri" data-a="copy:order">Auftrag kopieren</button></div><pre id="order">${esc(ORDER)}</pre>
+<h3>Dein eigener Auftrag</h3><p>Nimm eine Aufgabe von deinem Startzettel aus Kapitel 1 und fülle die fünf Bausteine aus.</p>
+${BS.map(([k,n,q])=>`<label class="own" for="o-${k}"><b>${n}</b> <span class="small">${q}</span><textarea id="o-${k}" rows="2">${esc(S.own[k]||'')}</textarea></label>${k==='gre'?`<div class="row"><button data-a="add:Nichts löschen.">„Nichts löschen“ einfügen</button><button data-a="add:Rate nicht. Was fehlt, markierst du mit „fehlt“.">„Rate nicht“ einfügen</button></div>`:''}`).join('')}
+<div class="row"><button class="pri" data-a="copy:mine">Meinen Auftrag kopieren</button></div>${fb()}<pre id="mine"></pre>
+<p><b>Kollegentest:</b> Gib den Auftrag jemandem, der die Aufgabe nicht kennt. Fragt die Person nach, fehlt etwas.</p>
+<h3>Checkliste</h3><div class="col">${CHECK.map((c,i)=>`<label class="blk"><input type="checkbox" id="c-${i}" data-c="${i}" ${S.chk.includes(i)?'checked':''}><b style="font-weight:400">${c}</b></label>`).join('')}</div>
+<p>Nach drei Versuchen ohne Fortschritt ist die Aufgabe meist zu groß. Teile sie: erst die Liste, dann die Auswertung.</p>`
+];
+const mine=()=>text(Object.fromEntries(BS.map(([k])=>[k,(S.own[k]||'').trim()||'…'])));
+const draw=()=>{
+  const act=document.activeElement?.dataset?.a,id=document.activeElement?.id;
+  $('#nav').innerHTML=NAV.map((n,i)=>`<button data-a="go:${i}" ${i===S.step?'aria-current="step"':''}>${has(i)?tick:''}${n}</button>`).join('');
+  $('#task').innerHTML=`<h2 tabindex="-1">${HEAD[S.step]}</h2>`+T[S.step]();
+  if(S.step===8)$('#mine').textContent=mine();
+  drawWin();save();
+  if(act)([...document.querySelectorAll('[data-a]')].find(e=>e.dataset.a===act&&!e.disabled)||$('#task h2')).focus({preventScroll:true});
+  else if(id&&document.getElementById(id))document.getElementById(id).focus({preventScroll:true})};
+const see=id=>{const e=$(id);if(e)e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const A={
+go(i){S.step=+i;S.fb=null;S.sel=i==0?'falk':null;draw();const v=$('#nav'),n=v.querySelector('[aria-current]');v.scrollLeft=n.offsetLeft-v.offsetLeft-16;$('#task h2').focus({preventScroll:true});const y=$('#main').getBoundingClientRect().top+scrollY-10;if(scrollY>y)scrollTo(0,y)},
+open(id){S.sel=S.sel===id?null:id;draw();see('#pv')},
+sum(id){S.sum=S.sum.includes(id)?S.sum.filter(x=>x!==id):[...S.sum,id];S.fb=null;draw()},
+chk0(){const h=x=>S.sum.includes(x);
+ if(h('cafe'))say('bad','Schau dir die Rechnung vom 12.03. an: Wer hat sie geschrieben, wer soll zahlen?');
+ else if(h('nord')&&h('dup'))say('bad','Zwei Dateien zeigen dieselbe Rechnung NB-7731. Sie zählt nur einmal.');
+ else if(!h('falk')||!h('tal')||!(h('nord')||h('dup')))say('bad','Jetzt fehlt eine echte Ausgabe. Mara hat bei der Druckerei, der Talbahn und bei Nordstern bezahlt.');
+ else{fin(0);say('good','152,25 € stimmt. Dafür hast du zweimal Wissen gebraucht, das in keinem Dateinamen steht: wer Mara ist und dass Doppeltes einmal zählt. Claude braucht es auch.')}draw();see('#fb')},
+vag(){S.vag++;if(S.vag===3)fin(1);draw()},
+satz(k){const s=SATZ[S.satz];if(!s)return;if(k===s[1]){say('good',`<b>${bn(k)}.</b> ${s[2]}`);S.satz++;if(S.satz===SATZ.length)fin(2)}else say('bad',`Nicht ganz. „${bn(k)}“ beantwortet die Frage: ${BS.find(b=>b[0]===k)[2]}`);draw();see('#fb')},
+krit(i,v){S.krit[i]=+v;if(KRIT.every((q,j)=>S.krit[j]===q[1]))fin(3);draw()},
+send(){S.diff=S.last?BS.filter(([k])=>S.last[k]!==S.w[k]).length:0;S.last={...S.w};S.n++;if(BS.every(([k])=>good(S.w,k)))fin(4);draw();$('#res').scrollIntoView({block:'start'})},
+ev(i){const o=EV[S.ev].o[i];say(o[1]?'good':'bad',o[2]);if(o[1])S.ev++;if(S.ev===EV.length)fin(5);draw()},
+run(i){S.run=+i;S.mark=[];S.fb=null;draw()},
+probe(){const r=RUNS[S.run],m=[...S.mark].sort();
+ if(m.join()===r.fail.join()){S.ok.push(S.run);if(!r.b){S.bst.push(S.run);say('good',r.t)}else say('good',`Richtig, ${m.length>1?'diese Proben fallen':'diese Probe fällt'} durch.`)}
+ else{const x=m.find(i=>!r.fail.includes(i));say('bad',x!=null?`„${PROBE[x][0]}“ ist bestanden. Vergleiche noch einmal mit der Bedingung.`:'Da fällt noch etwas durch. Geh die fünf Bedingungen einzeln durch und öffne im Zweifel den Beleg.')}
+ if(S.bst.length===4)fin(6);draw();see('#fb')},
+bst(k){const r=RUNS[S.run];if(k===r.b){S.bst.push(S.run);say('good',`<b>${bn(k)}.</b> ${r.t}`)}else say('bad',`„${bn(k)}“ behebt diesen Fehler nicht zuverlässig. Welche Angabe hätte Claude gebraucht?`);if(S.bst.length===4)fin(6);draw();see('#fb')},
+back(k){if(k==='b'){S.back=1;S.sel=null;S.fb=null}else say('bad',k==='a'?'Viel zu viel. Die Originale sind unverändert.':'Das ist ein neuer Auftrag mit neuem Risiko. Hier geht es einfacher von Hand.');draw()},
+rule(v){if(+v){S.rule=1;fin(7);say('good','Genau. Eine neue Datei löschst du einfach. Je kleiner der Eingriff, desto kürzer der Rückweg.')}else say('bad','Hier ändert Claude eine vorhandene Datei. Geht das schief, brauchst du die Sicherung.');draw()},
+add(t){const o=(S.own.gre||'').trim();if(!o.includes(t))S.own.gre=(o?o+' ':'')+t;draw()},
+async copy(w){const t=w==='mine'?mine():ORDER;let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}
+ const b=$(`[data-a="copy:${w}"]`),old=b.textContent;b.textContent=ok?'Kopiert':'Text ist markiert, bitte von Hand kopieren';$('#live').textContent=b.textContent;if(!ok)getSelection().selectAllChildren($('#'+w));setTimeout(()=>{b.textContent=old},3000)},
+reset(){if(!armed){armed=1;$('#reset').textContent='Wirklich alles löschen?';setTimeout(()=>{armed=0;$('#reset').textContent='Von vorn beginnen'},4000);return}armed=0;$('#reset').textContent='Von vorn beginnen';S=fresh();draw();scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),o=S.fb;A[a](...r);if(S.fb&&S.fb!==o)$('#live').textContent=S.fb[1].replace(/<[^>]+>/g,'')});
+document.addEventListener('change',e=>{const d=e.target.dataset,on=e.target.checked,tog=(l,v)=>on?[...l,v]:l.filter(x=>x!==v);
+ if(d.s)A.sum(d.s);
+ if(d.w){const[k,i]=d.w.split(':');S.w[k]=+i;save()}
+ if(d.p){S.mark=tog(S.mark,+d.p);S.fb=null;draw()}
+ if(d.c){S.chk=tog(S.chk,+d.c);save()}});
+document.addEventListener('input',e=>{const k=/^o-(\w+)/.exec(e.target.id);if(k){S.own[k[1]]=e.target.value;$('#mine').textContent=mine();save()}});
+const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&Array.isArray(o.done))S={...fresh(),...o};draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body></html>
