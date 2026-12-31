@@ -173,7 +173,8 @@ for (const t of tutorials) {
   tausche(html.match(/<meta name="claude:search".*>/)[0], `<meta name="description" content="${esc(t.text)}">
 ${vorschau ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ADRESSE}/tutorials/${t.datei}/">`}
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">`);
-  tausche(html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com.*>\n/)[0], '');
+  const schrift = html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com.*>\n/);
+  if (schrift) tausche(schrift[0], '');
   tausche(`<span>${BUCH}, ${t.kapitel}</span>`, `<a href="../${vorschau ? 'index.html' : ''}" style="color:inherit;padding:10px 0">Alle Tutorials</a>`);
   tausche('</p>\n<nav aria-label="Stationen"', ' <strong>Claude ist hier nur nachgespielt.</strong></p>\n<nav aria-label="Stationen"');
   tausche('</div></footer>', '<p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft. <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p>\n</div></footer>');

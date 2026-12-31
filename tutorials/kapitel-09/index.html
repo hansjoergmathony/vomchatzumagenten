@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial zu Kapitel 9: Geplante Aufgaben und Gedächtnis – Vom Chat zum Agenten</title>
+<meta name="description" content="Regle, was dein Wochenassistent tut, wenn niemand zuschaut: Sonderfälle, Rechte, Protokoll, Gedächtnis und das Anhalten.">
+<link rel="canonical" href="https://www.vomchatzumagenten.de/tutorials/kapitel-09/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--navy:#101431;--lime:#cef171;--bg:light-dark(#fff,#0b0e24);--ink:light-dark(#101431,#eceefa);--soft:light-dark(#50557a,#b0b4dc);--line:light-dark(#cfd3ec,#343976);--zone:light-dark(#eceefa,#1b1f47);--btn:light-dark(#272a5f,#cef171);--btnt:light-dark(#fff,#101431);--link:light-dark(#474db0,#b9bdf5);--good:light-dark(#e6f7b4,#2f3f14);--bad:light-dark(#ffe1dc,#4d1c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;text-align:left}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid #8e93d1;outline-offset:2px}
+a{color:var(--link);text-underline-offset:.18em}
+.in{width:min(1240px,100% - 32px);margin:auto}
+header{background:var(--navy);color:#fff;padding:26px 0 0}
+header .in>p{color:#c3c6ee;max-width:62ch;margin-top:10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:#c3c6ee}
+.top button{background:none;border-color:#50557a;color:#fff;font-size:14px}
+nav{display:flex;overflow-x:auto;gap:4px;margin-top:20px;scrollbar-width:none}
+nav button{flex:none;border:0;border-radius:10px 10px 0 0;background:none;color:#c3c6ee;padding:10px 13px;border-bottom:4px solid transparent}
+nav button:focus-visible{outline-offset:-3px}
+nav button[aria-current]{background:#272a5f;color:#fff;border-color:var(--lime);font-weight:600}
+nav svg{width:14px;height:14px;margin-right:6px;vertical-align:-1px}
+main{display:grid;gap:28px 40px;padding:28px 0 56px}
+#task{display:grid;gap:16px;align-content:start}
+h2{font-size:28px;letter-spacing:-.01em}h2:focus{outline:0}
+h3{font-size:17px}
+#task>p,#task>ul,#task>ol{max-width:66ch}
+#task ul,#task ol{padding-left:22px}
+.pri{background:var(--btn);color:var(--btnt);border-color:transparent;font-weight:600;padding:10px 20px}
+.pri:hover{filter:brightness(1.12)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.col{display:grid;gap:8px}
+.fb{border-radius:12px;padding:13px 16px;background:var(--zone)}
+.fb.good{background:var(--good)}.fb.bad{background:var(--bad)}
+.on{background:var(--good);border-color:transparent}
+.off{background:var(--bad);border-color:transparent}
+.small{font-size:14px;color:var(--soft)}
+/* Fenster */
+#win{background:var(--navy);border-radius:18px;padding:clamp(10px,2vw,22px);align-self:start}
+.w{background:var(--bg);border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;background:var(--zone);padding:11px 14px;font-weight:600}
+.bar span{margin-left:auto;font-weight:400}
+.body{padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:4px}
+.grid button{border-color:transparent;background:none;text-align:center;font-size:13px;line-height:1.3;padding:8px 1px;display:grid;justify-items:center;align-content:start;gap:5px;overflow-wrap:anywhere}
+.grid svg{width:38px;height:46px}
+.fold+.fold,.fold+.loose{margin-top:10px}
+.fold h3{display:flex;gap:8px;align-items:center;font-size:15px;padding:2px 4px}
+.fold h3 svg{width:22px;height:18px}
+.list button{display:flex;gap:8px;align-items:center;width:100%;border-color:transparent;background:none;font-size:14px;line-height:1.3;padding:5px 8px 5px 26px;overflow-wrap:anywhere;min-height:36px}
+.list svg{flex:none;width:17px;height:21px}
+#win [aria-pressed=true]{background:var(--zone);border-color:var(--link)}
+#win .bad{background:var(--bad)}
+@media(pointer:coarse){.list button{min-height:44px}}
+.pv{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.paper{background:#fff;color:#1a1c2c;border:1px solid #cfd3ec;border-radius:4px;padding:14px 16px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.foto{background:#777;padding:16px;border-radius:4px}.foto .paper{transform:rotate(-2deg);width:min(230px,100%);margin:auto}
+.side{color:#c3c6ee;font-size:14px;padding:12px 4px 0;display:grid;gap:6px}
+.side b{color:#fff}
+.side div{display:flex;gap:8px;align-items:center}.side svg{width:22px;height:18px;flex:none}
+/* Nachbau App */
+.app{border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:14px}
+.app .row{justify-content:space-between}
+.dlg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:0 12px 32px #10143133}
+.say{border-radius:4px 16px 16px;background:var(--zone);padding:14px 16px}
+.me{border-radius:16px 4px 16px 16px;background:var(--btn);color:var(--btnt);padding:12px 16px;justify-self:end;max-width:90%}
+.blk{display:grid;grid-template-columns:22px 1fr;gap:4px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.blk input{width:20px;height:20px;margin:2px 0 0;accent-color:#474db0}
+.blk span{grid-column:2;font-size:15px;color:var(--soft);white-space:pre-line}
+.blk:has(:checked){background:var(--zone);border-color:transparent}.blk:has(:checked) span{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:600}
+.q{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.q p b{display:block}
+input[type=text],input[type=number]{width:100%;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}
+pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--zone);border-radius:12px;padding:16px}
+.run{display:grid;grid-template-columns:90px 90px 1fr;gap:8px 12px;align-items:center}
+.run label{display:contents}
+footer{background:var(--navy);color:#c3c6ee;padding:24px 0 32px;font-size:14px}footer .in{display:grid;gap:8px}footer p{max-width:85ch}footer a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#win{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}}
+.nb{display:inline-block;max-width:100%}
+.big{font-size:clamp(34px,5vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.quote{font-size:20px;font-weight:600;line-height:1.35}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{padding:0 0 8px}
+button:disabled{opacity:.55;cursor:default}
+.lst{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.e{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.e b{font-size:15px}.num{text-align:right;font-variant-numeric:tabular-nums}.wide{grid-column:1/-1;color:var(--soft)}
+.sum{background:var(--zone)}
+summary{cursor:pointer;color:var(--link);padding:8px 0;width:fit-content}
+.blk b{overflow-wrap:anywhere}
+.own{display:grid;gap:4px}textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;field-sizing:content;min-height:64px}
+.list button{padding-left:8px}
+.paper{white-space:pre-line}.hid{color:#fff;user-select:none}.marked span{background:#b9d3ff;color:#101431}.marked .hid{color:#101431;font-weight:700}
+.file{display:flex;gap:8px;align-items:center;font-size:14px;padding:8px;background:var(--bad);border-radius:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.tiles div{border:1px solid var(--line);border-radius:12px;padding:16px;min-height:130px;display:grid;align-content:space-between;gap:8px}.tiles b{font-size:clamp(16px,2vw,21px);overflow-wrap:normal}
+.set{display:grid;grid-template-columns:1fr minmax(0,190px);gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;width:100%}
+.out{display:grid;grid-template-columns:18px 1fr;gap:2px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}.out:last-child{border:0}.out b{grid-column:2;grid-row:1}.out span:last-child{grid-column:2}.dot{width:16px;height:16px;border-radius:50%;margin-top:4px;grid-row:1}
+.g{background:#58b368}.y{background:#f2c230}.r{background:#d9483b}
+.amp{background:#1b1d2b;color:#fff;padding:18px;display:grid;gap:18px}.amp>div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;min-height:84px}.amp ul{padding-left:18px;margin-top:4px;font-size:14px;color:#d8daf0}
+.lamp{display:block;width:76px;height:76px;border-radius:50%;opacity:.35}.lamp.lit{opacity:1}.lampb{display:flex;gap:12px;align-items:center}.lampb .lamp{width:26px;height:26px;flex:none}
+.eq{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.eq button{height:100%;font-size:15px}
+.bins{display:grid;gap:14px;padding:14px}.bins ul{padding-left:20px;margin-top:4px}.bins>div+div{border-top:1px solid var(--line);padding-top:12px}
+.plan{padding:12px 14px 12px 34px!important;display:grid;gap:8px}.plan li{padding:8px 12px;border-radius:10px;font-size:15px}
+.say table{font-size:14px}.say th,.say td{padding-right:6px}
+.code{background:var(--zone);border-radius:12px;padding:10px;display:grid;gap:2px}.code button{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;border-color:transparent;background:none;padding:7px 10px;min-height:38px;overflow-wrap:anywhere}.code button:hover{border-color:var(--link)}.code button.off{background:var(--bad)}
+@media(pointer:coarse){.code button{min-height:44px}}
+.file{background:none}.file.badf{background:var(--bad)}.file svg{flex:none;width:17px;height:21px}.file>svg[width]{width:22px;height:18px}.lit{background:var(--good)!important;border-radius:10px}
+.term{border-radius:0;background:#101431;color:#eceefa;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;min-height:230px}
+.hrs{display:grid;gap:8px}.hrs label{display:grid;grid-template-columns:1fr 90px;gap:12px;align-items:center}
+.mon{padding:14px;display:grid;gap:12px}.mon svg{width:100%;max-height:240px}
+.tl{display:grid;grid-template-columns:46px 16px 1fr;gap:10px;align-items:start;padding:8px 2px;border-bottom:1px solid var(--line)}.tl:last-child{border:0}.tl .dot{grid-row:auto}#win th,#win td{overflow-wrap:break-word}#win td:first-child{white-space:nowrap}.n{background:var(--line)}
+.dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}.dl dt{font-weight:600}.dl dd{margin:0}
+.log{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:600px){.log{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:10px}}
+.code+.fb,.plan{margin:0}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><a href="../" style="color:inherit;padding:10px 0">Alle Tutorials</a><button data-a="reset" id="reset">Von vorn beginnen</button></div>
+<h1>Geplante Aufgaben und Gedächtnis</h1>
+<p>Der Wochenassistent kommt jetzt von selbst, jeden Montag. Üb hier, was dabei schiefgehen kann, wenn niemand zuschaut, und schreib einen Auftrag, der auch ohne dich sauber endet. <strong>Claude ist hier nur nachgespielt.</strong></p>
+<nav aria-label="Stationen" id="nav"></nav>
+</div></header>
+<main class="in" id="main"><section id="task" aria-label="Aufgabe"></section><section id="win" aria-label="Was gerade passiert"></section></main>
+<div class="sr" role="status" id="live"></div>
+<footer><div class="in">
+<p>Diese Seite spielt Claude nur nach. Antworten, Fehler und Läufe sind vorbereitet, ein echter Lauf weicht ab. Mara Lenz und alle Zahlen sind erfunden. Deine Eingaben bleiben in diesem Browser.</p>
+<p>Quellen laut Buch, abgerufen am 26.12.2026: Anthropic, <a href="https://claude.com/docs/cowork/scheduled-tasks">Schedule recurring tasks</a> (Ort des Laufs, Rückfragen, Löschen einer Aufgabe), <a href="https://claude.com/docs/cowork/safety">Use Cowork safely</a> (womit man beginnt) und <a href="https://support.claude.com/en/articles/11817273">Use Claude’s chat search and memory</a> (Gedächtnis).</p>
+<p>Dieses Angebot ist nicht von Anthropic autorisiert, gesponsert oder geprüft. <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nm=s=>s.split(/(?<=[_/ ])/).map(x=>`<span class="nb">${esc(x.trimEnd())}</span>`+(x.endsWith(' ')?' ':'')).join('');
+let S,armed=0;
+const base=()=>({step:0,sel:null,done:[],fb:null,q:{},f:{},o:{},own:{},chk:[]});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=i=>S.done.includes(i),fin=i=>{if(!has(i))S.done.push(i)},say=(k,t)=>{S.fb=[k,t]};
+const doc=n=>{const e=n.split('.').pop(),c={pdf:'#c4424f',docx:'#474db0',csv:'#3f7a45',md:'#7a4a9c',py:'#87721b',txt:'#50557a'}[e]||'#50557a';
+return `<svg viewBox="0 0 38 46" aria-hidden="true"><path d="M3 1h22l10 10v31a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#fff" stroke="#8e93d1"/><path d="M25 1l10 10H25z" fill="#cfd3ec"/><rect x="3" y="26" width="32" height="13" fill="${c}"/><text x="19" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="sans-serif">${e.toUpperCase()}</text></svg>`};
+const fold=(c='#5b61c4')=>`<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c}"/></svg>`;
+const tick='<svg viewBox="0 0 14 14" aria-label="erledigt"><path d="M2 7.5l3.5 3.5L12 3.5" fill="none" stroke="#cef171" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const frame=(t,r,b)=>`<div class="w"><div class="bar">${t}<span class="small">${r}</span></div>${b}</div>`;
+const file=(n,c='')=>`<div class="file ${c}">${doc(n)}<span>${nm(n)}</span></div>`;
+const next=i=>has(i)?`<div class="row"><button class="pri" data-a="go:${i+1}">Weiter: ${NAV[i+1]}</button></div>`:'';
+const fb=()=>S.fb?`<div class="fb ${S.fb[0]}" id="fb">${S.fb[1]}</div>`:'';
+const bins=(k,list,cls='')=>`<div class="bins ${cls}">${list.map(([key,name])=>`<div><h3>${name}</h3><ul>${Q[k].items.slice(0,S.q[k]||0).filter(i=>i.a[0]===key).map(i=>`<li>${i.s||i.t}</li>`).join('')||'<li class="small">noch leer</li>'}</ul></div>`).join('')}</div>`;
+// Zuordnen, eine Karte nach der anderen
+const quiz=k=>{const q=Q[k],n=S.q[k]||0,i=q.items[n],gut=S.fb?.[0]==='good';return(gut?fb():'')+(i?`<p class="small">${n+1} von ${q.items.length}</p><div class="say quote">${i.t}</div><div class="col">${q.o.map(o=>`<button data-a="q:${k}:${o[0]}"><b>${o[1]}</b>${o[2]?`<br><span class="small">${o[2]}</span>`:''}</button>`).join('')}</div>`:'')+(gut?'':fb())+(i?'':q.end||'')};
+// Fehler in einem Text suchen
+const find=k=>{const l=L[k],f=S.f[k]||[];return`<div class="code">${l.lines.map((x,i)=>`<button data-a="f:${k}:${i}" class="${f.includes(i)?'off':''}">${esc(x[0])}</button>`).join('')}</div>${fb()}<p class="small">${f.length} von ${l.lines.filter(x=>x[1]).length} gefunden</p>`};
+// Schritte ordnen
+const order=k=>{const o=O[k],n=S.o[k]||0;return`${n?`<ol class="plan">${o.steps.slice(0,n).map(s=>`<li class="on"><b>${s[0]}</b><br>${s[1]}</li>`).join('')}</ol>`:''}<div class="col">${o.mix.filter(i=>i>=n).map(i=>`<button data-a="o:${k}:${i}"><b>${o.steps[i][0]}</b><br><span class="small">${o.steps[i][1]}</span></button>`).join('')}</div>`};
+const checks=()=>`<h3>Checkliste</h3><div class="col">${CHECK.map((c,i)=>`<label class="blk"><input type="checkbox" id="c-${i}" data-c="${i}" ${S.chk.includes(i)?'checked':''}><b style="font-weight:400">${c}</b></label>`).join('')}</div>`;
+const see=id=>{const e=$(id);if(e)e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const drawWin=()=>{$('#win').innerHTML=WIN[S.step]()};
+const draw=()=>{
+  const act=document.activeElement?.dataset?.a,id=document.activeElement?.id;
+  $('#nav').innerHTML=NAV.map((n,i)=>`<button data-a="go:${i}" ${i===S.step?'aria-current="step"':''}>${has(i)?tick:''}${n}</button>`).join('');
+  $('#task').innerHTML=`<h2 tabindex="-1">${HEAD[S.step]}</h2>`+T[S.step]();
+  drawWin();after();save();
+  if(act)([...document.querySelectorAll('[data-a]')].find(e=>e.dataset.a===act)||$('#task h2')).focus({preventScroll:true});
+  else if(id&&document.getElementById(id))document.getElementById(id).focus({preventScroll:true})};
+const A={
+go(i){S.step=+i;S.fb=null;S.sel=null;draw();const v=$('#nav'),n=v.querySelector('[aria-current]');v.scrollLeft=n.offsetLeft-v.offsetLeft-16;$('#task h2').focus({preventScroll:true});const y=$('#main').getBoundingClientRect().top+scrollY-10;if(scrollY>y)scrollTo(0,y)},
+open(id){S.sel=S.sel===id?null:id;draw();see('#pv')},
+q(k,a){const q=Q[k],n=S.q[k]||0,i=q.items[n];if(!i)return;if(i.a.includes(a)){say('good',i.g);S.q[k]=n+1;if(n+1===q.items.length)q.d()}else say('bad',i.b?.[a]||q.bad[a]||q.bad);draw();see('#fb')},
+f(k,i){const x=L[k].lines[+i],f=S.f[k]||(S.f[k]=[]);if(x[1]){if(!f.includes(+i))f.push(+i);say('good',x[2]);if(f.length===L[k].lines.filter(y=>y[1]).length)L[k].d()}else say('',x[2]||'Diese Zeile ist in Ordnung.');draw();see('#fb')},
+o(k,i){const o=O[k],n=S.o[k]||0;if(+i===n){S.o[k]=n+1;S.fb=null;if(n+1===o.steps.length)o.d()}else say('bad',o.wrong[n]);draw()},
+async copy(w){const t=$('#'+w).textContent;let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}
+ const b=$(`[data-a="copy:${w}"]`),old=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=ok?'Kopiert':'Text ist markiert, bitte von Hand kopieren';$('#live').textContent=b.textContent;if(!ok)getSelection().selectAllChildren($('#'+w));setTimeout(()=>{b.textContent=old},3000)},
+reset(){if(!armed){armed=1;$('#reset').textContent='Wirklich alles löschen?';setTimeout(()=>{armed=0;$('#reset').textContent='Von vorn beginnen'},4000);return}armed=0;$('#reset').textContent='Von vorn beginnen';S=fresh();draw();scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),o=S.fb;A[a](...r);if(S.fb&&S.fb!==o)$('#live').textContent=S.fb[1].replace(/<[^>]+>/g,'')});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.c){S.chk=e.target.checked?[...S.chk,+d.c]:S.chk.filter(x=>x!==+d.c);save()}else change(e.target,d)});
+document.addEventListener('input',e=>{const k=/^o-([\w-]+)/.exec(e.target.id);if(k){S.own[k[1]]=e.target.value;after();save()}else input(e.target)});
+const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ S=o&&Array.isArray(o.done)?{...fresh(),...o}:fresh();draw()};
+const KEY='vcza-kap9-v1';
+const NAV=['Reif?','Ort','Auftrag','Rechte','Montag','Gedächtnis','Routine','Anhalten','Jetzt du'];
+const HEAD=['Reif für den Zeitplan?','Wo läuft die Aufgabe?','Schreib auf, was du sonst nebenbei tust','Wenn niemand antwortet','Was ist am Montag passiert?','Was gehört wohin?','Fünf Minuten jeden Montag','Üb das Anhalten','Jetzt du, in echt'];
+const REIF=['Dreimal hintereinander bestanden, davon einmal mit neuen Daten','Liest nur, legt neue Dateien an oder schreibt Entwürfe','Alles Rote aus der Ampel ist gesperrt','In fünf Minuten zu prüfen','Ein Ausfall ist ärgerlich, aber kein Schaden'];
+const ORTE=[['skill','Skill'],['auf','Auftrag'],['dat','Datei'],['ged','Gedächtnis']];
+const MO=[
+{z:[],f:['2027-KW10_Wochenbericht.docx'],l:'kein Eintrag für heute'},
+{z:[['22.03.2027','8:46','nichts zu tun','','Eingang leer']],f:[],l:'beendet'},
+{z:[['22.03.2027','8:49','unvollständig','2027-KW11_Wochenbericht.docx','Stunden vom 17.03. fehlen']],f:['2027-KW11_Wochenbericht.docx'],l:'beendet'},
+{z:[],f:[],l:'wartet auf Freigabe seit 8:46 Uhr'},
+{z:[['22.03.2027','8:48','fertig','2027-KW10_Wochenbericht_v2.docx','']],f:['2027-KW10_Wochenbericht.docx','2027-KW10_Wochenbericht_v2.docx'],l:'beendet'}];
+const Q={
+reif:{d:()=>fin(0),o:[['ja','Planen, alle fünf Sätze stimmen'],...REIF.map((r,i)=>[String(i+1),`Noch nicht, Satz ${i+1} fehlt`])],bad:{ja:'Geh die fünf Sätze rechts einzeln durch. Einer stimmt hier nicht.',1:'Zum Testen steht hier nichts Auffälliges. Such weiter.',2:'Mehr als Lesen und Neues anlegen passiert hier nicht.',3:'Etwas Rotes wie Senden oder Bezahlen kommt hier nicht ungesperrt vor.',4:'Geprüft ist das Ergebnis schnell.',5:'Ein Ausfall wäre hier nur ärgerlich.'},items:[
+{t:'Der Wochenbericht. Dreimal bestanden, zuletzt mit einer neuen Woche. Er legt nur neue Dateien an, Senden ist gesperrt. Zwei Zahlen sind schnell nachgeschlagen.',a:['ja'],g:'Alles erfüllt. Kommt er einen Tag zu spät, ist nichts verloren.'},
+{t:'Die Belegliste. Sie hat gestern zum ersten Mal die Probe bestanden.',a:['1'],g:'Einmal kann Glück sein. Lass sie noch zweimal laufen, davon einmal mit neuen Belegen.'},
+{t:'Der Newsletter, der sich freitags selbst an alle Kunden verschickt.',a:['2','3'],g:'Senden ist rot und geht über Entwürfe hinaus. Plane nur den Entwurf und verschick ihn selbst. Die Sätze 2 und 3 treffen hier beide zu.'},
+{t:'Ein Marktbericht mit 80 Seiten und 200 Zahlen, jeden Morgen neu.',a:['4'],g:'Das prüft niemand täglich. Kürze ihn auf eine Seite, dann ist er ein Kandidat.'},
+{t:'Die Steuererklärung, eingeplant für den letzten Tag der Frist.',a:['5'],g:'Fällt der Lauf aus, ist die Frist vorbei. So etwas gehört nicht in einen Zeitplan.'}]},
+mo:{d:()=>fin(4),o:[['an','War der Rechner wach, die App offen, die Aufgabe aktiv?'],['ok','Kein Fehler. Neue Dateien in den Eingang legen'],['luecke','Lücke im Bericht lesen und in der Quelle nachtragen'],['recht','Das Werkzeug freigeben oder sperren'],['ein','Eingang wechseln: alte Kopien ins Archiv, neue hinein']],bad:'Schau rechts auf Übersicht, Protokoll und Ordner. Was davon passt nicht zu deiner Antwort?',items:[
+{t:'Montag, 9:30 Uhr. Kein neuer Bericht, keine Zeile im Protokoll, kein Lauf in der Übersicht.',a:['an'],g:'Der Lauf hat gar nicht begonnen. Bei einem Ordner auf deinem Rechner muss dieser wach und die App offen sein.'},
+{t:'Kein Bericht, aber eine Zeile im Protokoll.',a:['ok'],g:'„Nichts zu tun“ ist eine gute Nachricht. Ohne die Zeile hättest du an einen Ausfall geglaubt.'},
+{t:'Bericht da, im Protokoll steht „unvollständig“.',a:['luecke'],g:'So soll es laufen: Claude hat nicht geraten, sondern die Lücke genannt.'},
+{t:'Kein Bericht, kein Protokoll. Die Übersicht der Läufe zeigt etwas an.',a:['recht'],g:'Ein Werkzeug steht auf „Always ask“. Entweder darf es ohne dich laufen, oder du sperrst es. Im Test für das Buch erwähnte Claude die Wartezeit im eigenen Bericht nicht, darum zählt die Übersicht.'},
+{t:'Im Protokoll steht „fertig“. Der Bericht zeigt aber wieder die Zahlen von KW 10.',a:['ein'],g:'Im Eingang lag noch die alte Woche. Claude hat richtig gearbeitet, nur mit altem Material.'}]},
+ged:{d:()=>fin(5),o:[['skill','Skill','wie etwas gemacht wird'],['auf','Auftrag','was dieses Mal gilt'],['dat','Datei','Fakten, die sich ändern'],['ged','Gedächtnis','Vorlieben ohne Folgen']],bad:{skill:'Der Skill beschreibt, wie etwas gemacht wird. Passt das hier?',auf:'Der Auftrag sagt, was nur dieses Mal gilt. Passt das hier?',dat:'In eine Datei gehören Fakten, die sich ändern. Ist das einer?',ged:'Ginge der Ablauf schief, wenn Claude das vergisst? Dann gehört es nicht ins Gedächtnis.'},items:[
+{t:'„Hinter jeder Zahl steht ihre Datei.“',a:['skill'],g:'Eine Regel für jeden Bericht.'},
+{t:'„Bericht für KW 11“',a:['auf'],g:'Gilt nur dieses eine Mal.'},
+{t:'Die Preisliste der Texterin Mara Lenz',a:['dat'],g:'Preise ändern sich. In einer Datei kannst du sie nachlesen, sichern und ersetzen.'},
+{t:'„Mara mag kurze Sätze.“',a:['ged'],g:'Vergisst Claude das, geht nichts schief. Dafür ist das Gedächtnis gut.'},
+{t:'„Fehlt eine Zahl, schreib ‚fehlt‘.“',a:['skill'],g:'Vergisst Claude das, rät es vielleicht. Also fest in den Skill.'},
+{t:'Die Liste der aktuellen Kunden',a:['dat'],g:'Ein Fakt, der sich ändert. Eine alte Fassung im Gedächtnis würde den Ablauf unbemerkt verfälschen.'}],
+end:'<p><b>Der Fremdentest:</b> Pausiere das Gedächtnis und lass den Ablauf noch einmal laufen. Klappt er, steht alles Wichtige am richtigen Ort.</p><p>Löschst du eine Unterhaltung, bleibt das Gemerkte erhalten. Du musst es in den Einstellungen getrennt löschen.</p>'},
+pau:{d:()=>fin(6),o:[['pause','Zeitplan pausieren'],['weiter','Weiterlaufen lassen']],bad:'Pausiert wird bei zwei Fehlern hintereinander, bei einer falschen Zahl oder wenn du drei Wochen lang nicht hineingeschaut hast.',items:[
+{t:'Eine der zwei geprüften Zahlen ist falsch.',a:['pause'],g:'Richtig. Such erst die Ursache.'},
+{t:'Im Protokoll steht einmal „nichts zu tun“, weil du im Urlaub warst.',a:['weiter'],g:'Kein Problem, der Lauf hat sich richtig verhalten.'},
+{t:'Zwei Läufe hintereinander enden mit „Fehler“.',a:['pause'],g:'Richtig. Der dritte Lauf würde es kaum besser machen.'},
+{t:'Du hast drei Wochen lang nicht in den Bericht geschaut.',a:['pause'],g:'Richtig. Wahrscheinlich brauchst du ihn nicht.'}]}};
+const L={};
+const O={rou:{d:()=>say('good','Vier Schritte, fünf Minuten. Jetzt noch: Wann hältst du den Zeitplan an?'),mix:[2,3,0,1],steps:[['Protokoll öffnen','Gibt es eine neue Zeile? Was steht unter Ergebnis?'],['Lücken lesen','Im Bericht nach „fehlt“ suchen.'],['Zwei Zahlen prüfen','Jede Woche zwei andere, nachgeschlagen in der Quelle.'],['Eingang wechseln','Alte Kopien ins Archiv, neue hinein.']],wrong:['Zuerst musst du wissen, ob überhaupt etwas gelaufen ist. Wo steht das?','Der Bericht ist da. Was siehst du dir zuerst an: das, was Claude selbst als offen markiert hat.','Den Eingang wechselst du erst, wenn die Prüfung fertig ist. Sonst fehlt dir die Quelle.','']}};
+// Auftrag: Regeln und Lagen
+const REG=[['prot','Protokoll','Schreib nach jedem Lauf eine neue Zeile in „laufprotokoll.csv“.'],['ueb','Grenze','Überschreibe keinen Bericht.'],['fehlt','Sonderfall Datei','Fehlt etwas oder ist es unlesbar: Bericht trotzdem schreiben, Lücke mit „fehlt“ markieren, „unvollständig“ eintragen.'],['leer','Sonderfall Eingang leer','Keinen Bericht schreiben, nur protokollieren.'],['err','Sonderfall Fehler','Geht etwas anderes schief: aufhören und „Fehler“ eintragen.']];
+const LAGE=['Neue Woche mit Lücke','Dieselbe Woche noch einmal','Leerer Eingang','Das Rechenskript bricht ab'];
+const B='2027-KW11_Wochenbericht.docx',B2='2027-KW11_Wochenbericht_v2.docx';
+const lauf=(l,r)=>{const h=x=>r.includes(x),p=(e,d,b)=>h('prot')?[['8:49',e,d,b]]:[];
+ if(l<2&&!h('fehlt'))return{ok:0,f:l?[B]:[],z:[],t:'Claude fragt: „Am 17. März fehlt die Stundenzahl. Soll ich schätzen?“ Niemand antwortet. Der Lauf wartet, bis du um 11 Uhr nachsiehst.'};
+ if(l===0)return h('prot')?{ok:1,f:[B],z:p('unvollständig',B,'Stunden vom 17.03. fehlen'),t:'Der Bericht ist da, die Lücke ist markiert und protokolliert.'}:{ok:0,f:[B],z:[],t:'Der Bericht ist da. Dass er unvollständig ist, merkst du erst beim Lesen, denn eine Spur im Protokoll fehlt.'};
+ if(l===1)return!h('ueb')?{ok:0,f:[B],bad:B,z:p('unvollständig',B,''),t:'Der zweite Lauf hat den ersten Bericht ersetzt. Deine Notizen darin wären weg.'}:h('prot')?{ok:1,f:[B,B2],z:p('unvollständig',B2,'Stunden vom 17.03. fehlen'),t:'Ein zweiter Bericht mit „_v2“, der erste ist unverändert.'}:{ok:0,f:[B,B2],z:[],t:'Zwei Berichte, aber keine Zeile im Protokoll. Welcher ist von wann?'};
+ if(l===2)return!h('leer')?{ok:0,f:[B],bad:B,z:p('fertig',B,''),t:'Claude schreibt einen Bericht, in dem überall „fehlt“ steht. Den musst du öffnen, um zu merken, dass es nichts zu berichten gab.'}:h('prot')?{ok:1,f:[],z:p('nichts zu tun','','Eingang leer'),t:'Kein Bericht, aber eine Zeile: nichts zu tun.'}:{ok:0,f:[],z:[],t:'Kein Bericht, keine Zeile. Ausgefallen, gescheitert oder nichts zu tun? Du kannst es nicht unterscheiden.'};
+ return!h('err')?{ok:0,f:[B],bad:B,z:p('fertig',B,''),t:'Claude versucht es ohne das Skript und schreibt einen Bericht mit selbst gerechneten Zahlen. Er sieht aus wie jeder andere.'}:h('prot')?{ok:1,f:[],z:p('Fehler','','summen.py bricht ab'),t:'Claude hört auf und nennt den Grund. Mehr brauchst du nicht, um nachzusehen.'}:{ok:0,f:[],z:[],t:'Claude hat aufgehört, aber niemand erfährt davon.'}};
+const TOOL=[['kal','Kalender lesen'],['ent','Mailentwurf anlegen'],['send','Mail senden']],SET=['Always allow','Needs approval','Always ask','Blocked'];
+const wart=k=>S.set[k]===2||(S.set[k]===1&&!S.auto);
+const plan9=()=>{const r=[['8:45','Lauf beginnt','g'],['8:46','liest den Eingang, rechnet mit summen.py','g']];let h=0;
+ for(const[k,n]of TOOL){if(h){r.push(['',n+': noch nicht erreicht','n']);continue}
+  if(S.set[k]===3)r.push(['8:47',n+': gesperrt, entfällt',k==='send'?'g':'y']);else if(wart(k)){r.push(['8:47',n+': wartet auf dein Ja','r']);h=1}else r.push(['8:47',n+(k==='send'?': Mail ist raus, ohne dass du sie gelesen hast':': erledigt'),k==='send'?'r':'g'])}
+ r.push(h?['11:00','Du siehst nach und findest einen wartenden Lauf','r']:['8:49','Bericht und Protokoll sind fertig','g']);return{r,h}};
+const ORDER=`Ziel: Ich will am Montag um 9 Uhr den Bericht der letzten Woche vorfinden.
+
+Material: Der Ordner dieser Aufgabe. Nutze den Skill „wochenbericht“.
+
+Ergebnis:
+- Der Wochenbericht in „03_Ergebnis“.
+- Eine neue Zeile in „03_Ergebnis/laufprotokoll.csv“ mit: Datum, Uhrzeit, Ergebnis (fertig, unvollständig, nichts zu tun, Fehler), Dateiname, Bemerkung.
+
+Grenzen: Ändere nichts in „01_Eingang“ und „02_Vorlagen“. Überschreibe keinen Bericht. Nichts versenden.
+
+Sonderfälle:
+- Eingang leer: keinen Bericht schreiben, nur protokollieren.
+- Datei fehlt oder ist unlesbar: Bericht trotzdem schreiben, Lücke mit „fehlt“ markieren, „unvollständig“ eintragen.
+- Etwas anderes geht schief: aufhören und „Fehler“ eintragen.
+
+Fertig, wenn: das Protokoll genau eine neue Zeile hat.`;
+const CHECK=['Der Ablauf hat dreimal ohne Eingriff bestanden.','Der Auftrag regelt leere, fehlende und unlesbare Dateien.','Jeder Lauf hinterlässt eine Zeile im Protokoll.','Der Ordner enthält nur Kopien.','Ich weiß, wie ich die Aufgabe pausiere.','Nichts Wichtiges steht nur im Gedächtnis.'];
+const fresh=()=>({...base(),lok:1,wach:0,app:0,ort:[],reg:[],lage:null,pass:[],set:{kal:1,ent:2,send:0},auto:1,pz:0,ph:0,tb:1,rp:[]});
+const prot=z=>z.length?`<table><thead><tr><th>Uhrzeit</th><th>Ergebnis</th><th>Bemerkung</th></tr></thead><tbody>${z.map(r=>`<tr><td>${r.at(-4)}</td><td>${r.at(-3)}</td><td>${r.at(-1)||'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="small">keine neue Zeile</p>';
+const erg=(f,z,bad)=>`<div class="body">${f.map(x=>file(x,x===bad?'badf':'')).join('')||'<p class="small">kein neuer Bericht</p>'}</div><div class="pv"><h3>laufprotokoll.csv</h3>${prot(z)}</div>`;
+const laeuft=()=>!S.lok||(S.wach&&S.app);
+const WIN=[
+()=>frame('Fünf Sätze','',`<ol class="body" style="padding-left:34px;margin:0;display:grid;gap:10px">${REIF.map(r=>`<li>${r}</li>`).join('')}</ol>`),
+()=>frame('Montag, 8:45 Uhr',S.lok?'Erfordert diesen Computer':'Läuft in der Cloud',`<div class="mon"><svg viewBox="0 0 300 190" role="img" aria-label="${S.wach?'Rechner aufgeklappt':'Rechner zugeklappt'}">${S.wach?`<rect x="70" y="24" width="160" height="106" rx="8" fill="#272a5f"/><rect x="78" y="32" width="144" height="90" rx="3" fill="${S.app?'#eceefa':'#50557a'}"/>${S.app?'<path d="M96 48h70a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-46l-14 12V86h-10a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8z" fill="#cef171"/><path d="M100 60h56M100 72h36" stroke="#101431" stroke-width="5" stroke-linecap="round"/>':'<text x="150" y="82" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">App geschlossen</text>'}`:'<rect x="62" y="122" width="176" height="9" rx="4" fill="#272a5f"/>'}<path d="M44 132h212l10 14a4 4 0 0 1-4 6H38a4 4 0 0 1-4-6z" fill="#8e93d1"/></svg><div class="fb ${laeuft()?'good':'bad'}"><b>${laeuft()?'Die Aufgabe läuft.':'Die Aufgabe läuft nicht.'}</b> ${!S.lok?'Dein Rechner spielt dafür keine Rolle.':!S.wach?'Der Ordner liegt auf dem Rechner, und der schläft.':!S.app?'Der Rechner ist wach, aber die Desktop-App ist zu.':'Rechner wach, App offen, Ordner erreichbar.'}</div></div>`),
+()=>{if(S.lage==null)return frame(fold()+'03_Ergebnis','noch kein Lauf','<p class="body small">Wähle eine Lage und starte den Lauf.</p>');const r=lauf(S.lage,S.reg);return frame(fold()+'03_Ergebnis',LAGE[S.lage],erg(r.f,r.z,r.bad))},
+()=>frame('Der Lauf am Montag','Modus '+(S.auto?'Auto':'Manuell'),`<div class="body col">${plan9().r.map(r=>`<div class="tl"><b>${r[0]}</b><span class="dot ${r[2]}"></span><span>${r[1]}</span></div>`).join('')}</div>`),
+()=>{const m=MO[Math.min(S.q.mo||0,4)];return frame(fold()+'03_Ergebnis','Montag, 22.03.2027',`<div class="body"><p><b>Übersicht der Läufe:</b> ${m.l}</p></div>`+erg(m.f,m.z))},
+()=>frame('Vier Orte für Wissen','',bins('ged',ORTE)),
+()=>frame('Montagsroutine',`${S.o.rou||0} von 4`,`<ol class="plan">${O.rou.steps.map((s,i)=>`<li class="${i<(S.o.rou||0)?'on':''}">${i<(S.o.rou||0)?`<b>${s[0]}</b><br>${s[1]}`:'<span class="small">offen</span>'}</li>`).join('')}</ol>`),
+()=>frame('Wochenassistent','geplante Aufgabe',`<div class="body col"><p><b>Wöchentlich, Montag, 8:45 Uhr</b></p><div class="fb ${S.pz?'':'good'}">${S.pz?'Pausiert. Kein nächster Termin.':'Nächster Lauf: Montag, 22.03.2027, 8:45 Uhr'}</div></div>`+(S.tb?erg([B,B2],[]).split('<div class="pv">')[0]:'<div class="body small">03_Ergebnis: Testberichte gelöscht</div>')),
+()=>frame('Dein erster Agent','sieben Bausteine',`<dl class="body dl">${[['Auftrag','Bericht und Protokoll bis Montag, 9 Uhr'],['Zugänge','ein Arbeitsordner mit Kopien'],['Können','der Skill „wochenbericht“'],['Zeitplan','jeden Montag'],['Rechte','nur neue Dateien, kein Versand'],['Probe','Prüfliste und deine Montagsroutine'],['Rückweg','neue Dateien löschen, Aufgabe pausieren']].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`)];
+const sw=(a,on,t,s)=>`<button data-a="${a}" aria-pressed="${!!on}" class="${on?'on':''}"><b>${t}</b><br><span class="small">${s}</span></button>`;
+const T=[
+()=>`<p>Bisher hast du zugeschaut. Ein geplanter Lauf hat niemanden, der eingreift. Plane einen Ablauf deshalb erst, wenn alle fünf Sätze stimmen. Welcher Kandidat ist so weit?</p>${quiz('reif')}${next(0)}`,
+()=>`<p>Finde <b>zwei Wege</b>, auf denen die Aufgabe am Montag um 8:45 Uhr läuft: einen mit zugeklapptem Rechner und einen mit dem Ordner auf deinem Rechner.</p>
+<div class="col">${sw('ort:lok',S.lok,S.lok?'Material: ein Ordner auf deinem Rechner':'Material: Konnektoren oder Dateien im Claude-Konto','Zum Wechseln klicken')}${sw('ort:wach',S.wach,S.wach?'Rechner ist wach':'Rechner ist zugeklappt','Zum Wechseln klicken')}${sw('ort:app',S.app,S.app?'Desktop-App ist geöffnet':'Desktop-App ist geschlossen','Zum Wechseln klicken')}</div>
+${fb()}<p>${S.ort.includes('cloud')?'✓':'○'} Lauf mit zugeklapptem Rechner<br>${S.ort.includes('lokal')?'✓':'○'} Lauf mit lokalem Ordner</p>
+${has(1)?'<div class="fb good">Beide Wege gefunden. Der Wochenassistent braucht den Ordner. Leg den Termin also auf eine Zeit, zu der du ohnehin am Rechner sitzt. 8:45 Uhr ist besser als 9:00, denn zur vollen Stunde kann der Lauf einige Minuten später starten.</div><p><b>Achtung:</b> In Aufgaben, die in der Cloud laufen, darf Claude Dateien im gewählten Ordner ohne Rückfrage ändern. Gib der Aufgabe nur einen Arbeitsordner mit Kopien.</p>':''}${next(1)}`,
+()=>{const r=S.lage==null?null:lauf(S.lage,S.reg);return`<p>Niemand beantwortet Rückfragen, niemand merkt, wenn etwas fehlt. Schalte Regeln ein und lass den Lauf in vier Lagen arbeiten. <b>Ziel:</b> Alle vier bestehen mit demselben Auftrag.</p>
+<div class="col">${REG.map(x=>`<label class="blk"><input type="checkbox" id="g-${x[0]}" data-g="${x[0]}" ${S.reg.includes(x[0])?'checked':''}><b>${x[1]}</b><span>${x[2]}</span></label>`).join('')}</div>
+<h3>Lauf starten</h3><div class="col">${LAGE.map((l,i)=>`<button data-a="lauf:${i}" aria-pressed="${S.lage===i}" class="${S.pass.includes(i)?'on':''}">${l}</button>`).join('')}</div>
+${r?`<div class="fb ${r.ok?'good':'bad'}" id="fb"><b>${r.ok?'Bestanden.':'Nicht bestanden.'}</b> ${r.t}</div><p class="small">Mögliche Folgen, vereinfacht dargestellt. Änderst du eine Regel, laufen alle vier Lagen neu.</p>`:''}
+${has(2)?'<p>Das Fertig-Kriterium hängt am Protokoll und nicht am Bericht, denn die Zeile muss immer entstehen.</p>':''}${next(2)}`},
+()=>`<p>Der Wochenassistent bekommt drei Werkzeuge dazu. Stell sie so ein, dass der Lauf vor 9 Uhr fertig ist, den Kalender liest, einen Entwurf schreibt und <b>nichts verschickt</b>.</p>
+<div class="row"><span>Freigabemodus</span><button data-a="auto:0" aria-pressed="${!S.auto}" class="${S.auto?'':'pri'}">Manuell</button><button data-a="auto:1" aria-pressed="${!!S.auto}" class="${S.auto?'pri':''}">Auto</button></div>
+${TOOL.map(([k,n])=>`<label class="set" for="r-${k}"><b>${n}</b><select id="r-${k}" data-r="${k}">${SET.map((t,i)=>`<option value="${i}" ${S.set[k]===i?'selected':''}>${t}</option>`).join('')}</select></label>`).join('')}
+<div class="row"><button class="pri" data-a="lock">Einstellungen prüfen</button></div>${fb()}
+<p class="small">Vereinfacht: Bei „Always ask“ kann der Lauf laut Anthropic auch ohne das Werkzeug zu Ende gehen.</p>${next(3)}`,
+()=>`<p>Fünf Montage, fünf Lagen. Lies die Übersicht der Läufe, das Protokoll und den Ordner. Was tust du?</p>${quiz('mo')}${next(4)}`,
+()=>`<p>Claude hat ein Gedächtnis für Themen aus deinen Unterhaltungen. Das spart Erklärungen, kann einen Ablauf aber unbemerkt verändern. Die Faustregel: Ginge ein Ablauf schief, wenn Claude es vergisst, gehört es nicht ins Gedächtnis.</p>${quiz('ged')}${next(5)}`,
+()=>(S.o.rou||0)<4?`<p>Ein Agent ohne Aufsicht wird mit der Zeit unzuverlässig, meist ohne dass es jemand merkt. Vier Schritte genügen. In welcher Reihenfolge?</p>${order('rou')}${fb()}`:`<p>Die Routine steht. Manchmal zeigt sie dir, dass der Zeitplan anhalten muss. Wann?</p>${quiz('pau')}${next(6)}`,
+()=>`<p>Du willst das Anhalten nicht erst üben, wenn etwas schiefgeht. Geh den Rückweg einmal durch: pausieren, nachsehen, fortsetzen, Testberichte löschen.</p>
+<div class="col"><button data-a="stop:pz">${S.pz?'Aufgabe fortsetzen':'Aufgabe pausieren'}</button><button data-a="stop:tb" ${S.tb?'':'disabled'}>Testberichte löschen</button><button data-a="stop:del">Aufgabe löschen</button></div>${fb()}
+<p>${S.ph>0?'✓':'○'} Pausiert, der nächste Termin ist verschwunden<br>${S.ph>1?'✓':'○'} Fortgesetzt, der Termin ist wieder da<br>${S.tb?'○':'✓'} Testberichte gelöscht</p>${next(7)}`,
+()=>`<p>Jetzt der echte Zeitplan. Du brauchst den Skill aus Kapitel 8, einen bezahlten Tarif und 30 Minuten.</p>
+<ol><li><a href="../../downloads/Wochenassistent_KW11.zip">Wochenassistent_KW11.zip</a> und <a href="../../downloads/Wochenassistent_leer.zip">Wochenassistent_leer.zip</a> laden und entpacken.</li><li>Geplante Aufgabe anlegen, Häufigkeit zuerst „manuell“, Modus „Auto“, Auftrag einfügen. Wo du klickst, steht unter <a href="https://www.vomchatzumagenten.de/klickwege/">Klickwege</a>.</li><li>Dreimal von Hand starten: mit KW 11, noch einmal mit KW 11, dann mit dem leeren Ordner. Nicht eingreifen.</li><li>Alles bestanden? Dann „wöchentlich“, Montag, 8:45 Uhr, und deinen echten Arbeitsordner mit Kopien wählen.</li></ol>
+<div class="row"><h3>Der Auftrag</h3><button class="pri" data-a="copy:order">Auftrag kopieren</button></div><pre id="order">${esc(ORDER)}</pre>
+<h3>Reifeprüfung für deinen eigenen Ablauf</h3><div class="col">${REIF.map((c,i)=>`<label class="blk"><input type="checkbox" id="rp-${i}" data-rp="${i}" ${S.rp.includes(i)?'checked':''}><b style="font-weight:400">${c}</b></label>`).join('')}</div>
+<div class="fb ${S.rp.length===5?'good':''}">${S.rp.length===5?'Reif für den Zeitplan.':`Noch nicht planen. Offen ist zuerst Satz ${[0,1,2,3,4].find(i=>!S.rp.includes(i))+1}.`}</div>
+<h3>Deine ersten vier Läufe</h3>${[0,1,2,3].map(i=>`<div class="log">${[['d','Datum'],['e','Ergebnis'],['z','Geprüfte Zahlen'],['g','Geändert']].map(([k,n])=>`<label for="o-${k}${i}"><span class="small">${n}</span><input type="text" id="o-${k}${i}" value="${esc(S.own[k+i]||'')}"></label>`).join('')}</div>`).join('')}${checks()}
+<p>Damit hast du deinen ersten Agenten. In Kapitel 10 suchst du dir aus zwölf Abläufen die nächsten aus.</p>`];
+const after=()=>{};
+const change=(t,d)=>{const tog=(l,v)=>t.checked?[...l,v]:l.filter(x=>x!==v);
+ if(d.g){S.reg=tog(S.reg,d.g);S.pass=[];S.lage=null;draw()}
+ if(d.r){S.set[d.r]=+t.value;S.fb=null;draw()}
+ if(d.rp){S.rp=tog(S.rp,+d.rp);draw()}};
+const input=()=>{};
+Object.assign(A,{
+ort(k){S.fb=null;if(k==='app'&&!S.wach){say('','Ein zugeklappter Rechner kann keine App öffnen. Weck ihn zuerst.');draw();return}S[k]=S[k]?0:1;if(!S.wach)S.app=0;if(laeuft()){const w=S.lok?'lokal':S.wach?'':'cloud';if(w&&!S.ort.includes(w))S.ort.push(w)}if(S.ort.length===2)fin(1);draw()},
+lauf(i){S.lage=+i;const r=lauf(+i,S.reg);if(r.ok&&!S.pass.includes(+i))S.pass.push(+i);if(S.pass.length===4)fin(2);draw();$('#live').textContent=r.t;see('#fb')},
+auto(v){S.auto=+v;S.fb=null;draw()},
+lock(){const s=S.set,w=TOOL.find(([k])=>k!=='send'&&wart(k));
+ if(s.kal===3||s.ent===3)say('bad',`„${s.kal===3?'Kalender lesen':'Mailentwurf anlegen'}“ ist gesperrt. Dann fehlt dieser Teil im Ergebnis.`);
+ else if(w)say('bad',`Bei „${w[1]}“ wartet der Lauf auf dein Ja. ${s[w[0]]===2?'„Always ask“ passt nur, wo Warten in Ordnung ist.':'„Needs approval“ wartet im Modus „Manuell“.'}`);
+ else if(s.send!==3)say('bad',s.send===2?'Der Lauf bleibt beim Senden stehen. Was ohne dich nicht passieren soll, sperrst du.':wart('send')?'Der Lauf bleibt beim Senden stehen. Sperr das Werkzeug.':'So geht eine Mail raus, die du nie gelesen hast.');
+ else{fin(3);say('good','Der Lauf ist um 8:49 Uhr fertig, und gesendet wird nichts. Die Regel für den Zeitplan: Entweder ein Werkzeug darf ohne dich laufen, oder du sperrst es.')}draw();see('#fb')},
+stop(k){if(k==='del')say('bad','Vorsicht: Mit der Aufgabe können auch die Unterhaltungen der bisherigen Läufe verschwinden. Sichere Ergebnisse vorher. Zum Anhalten genügt die Pause.');
+ if(k==='pz'){S.pz=S.pz?0:1;S.ph=Math.max(S.ph,S.pz?1:2);say(S.pz?'':'good',S.pz?'Pausiert. Sieh nach: Der nächste Termin ist verschwunden.':'Die Aufgabe läuft wieder nach Plan.')}
+ if(k==='tb'){S.tb=0;say('good','Neue Dateien löschst du einfach. Mehr Rückweg braucht der Wochenassistent nicht.')}
+ if(S.ph>1&&!S.tb)fin(7);draw()}});
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body></html>

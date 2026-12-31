@@ -64,6 +64,8 @@ export const klickwege = [
 export const tutorials = [
   { id: 'k2', kapitel: 'Kapitel 2', titel: 'Dein erster Auftrag', datei: 'kapitel-02', text: 'Räum den Wochenordner von Mara Lenz auf: Sicherung anlegen, Ordner freigeben, Auftrag bauen, Plan prüfen, Probe machen und den Rückweg gehen.' },
   { id: 'k3', kapitel: 'Kapitel 3', titel: 'Gute Aufträge', datei: 'kapitel-03', text: 'Finde heraus, warum ein vager Satz drei verschiedene Summen liefert, und bau daraus einen Auftrag mit fünf Bausteinen.' },
+  { id: 'k8', kapitel: 'Kapitel 8', titel: 'Skills und Plugins', datei: 'kapitel-08', text: 'Prüf den Entwurf eines Skills, triff mit der Beschreibung die richtigen Sätze und füttere das Rechenskript mit eigenen Zahlen.' },
+  { id: 'k9', kapitel: 'Kapitel 9', titel: 'Geplante Aufgaben und Gedächtnis', datei: 'kapitel-09', text: 'Regle, was dein Wochenassistent tut, wenn niemand zuschaut: Sonderfälle, Rechte, Protokoll, Gedächtnis und das Anhalten.' },
 ];
 
 export const aenderungen = `<p class="lead">Hier steht, was sich seit dem Druck geändert hat: Menüs, Preise, Namen und Fehler im Buch.</p>
